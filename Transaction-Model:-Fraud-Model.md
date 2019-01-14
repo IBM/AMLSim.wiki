@@ -1,16 +1,25 @@
-
 Fraud Transaction Model
 
+## Implementation
+The Java implementation of fraud transaction models is located at `src/model/fraud/` (model.fraud package).
+- `FraudTransactionModel.java`: The base class of fraud transaction models
+- `FanInTransactionModel.java`: fan-in
+- `FanOutTransactionModel.java`: fan-out
+- `CycleTransactionModel.java`: cycle
+- `BipartiteTransactionModel.java`: bipartite
+- `StackTransactionModel.java`: stacked bipartite
+- `RandomTransactionModel.java`: random transactions
 
-## 1. Fan-out (single sender and multiple receivers)
-  A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
-
-Parameters: 
+## Parameters
 - simulation step range (start - end)
 - transaction scheduling model
   - simultaneous
   - sequential with the fixed interval
   - random
+
+## 1. Fan-out (single sender and multiple receivers)
+  A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
+
 
 <img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856060819_image.png" width="320px">
 
