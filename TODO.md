@@ -1,3 +1,4 @@
+Note: See [Issues](https://github.com/IBM/AMLSim/issues)
 
 # Refactoring
 - Call methods of MASON directory (without PaySim library)
