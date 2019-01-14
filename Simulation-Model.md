@@ -1,7 +1,4 @@
 
-# Normal Transaction Behavior Models
-
-
 # A. Normal Agent (Account) Behavior Model
 
 ## A1. Single transaction
@@ -48,12 +45,12 @@
 
 
 ----------
-B. Fraud Transaction Model
+# B. Fraud Transaction Model
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856060819_image.png)
 
 
-B1. Fan-out (single sender and multiple receivers)
-  A suspicious subject account (main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
+## B1. Fan-out (single sender and multiple receivers)
+  A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
 
 Parameters: 
 
@@ -68,15 +65,11 @@ Parameters:
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856097620_image.png)
 
 
-B2. Fan-in (multiple senders and single receiver)
-  Suspicious accounts send large or rounded amount of money to the subject account.
+## B2. Fan-in (multiple senders and single receiver)
+  Suspicious accounts send a large or rounded amount of money to the subject account.
 
 
-
-
-
-
-B3. Cycle
+## B3. Cycle
 
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856154751_image.png)
 
@@ -85,11 +78,7 @@ B3. Cycle
 
 
 
-
-
-
-
-B.4 n:m (to be implemented)
+## B.4 n:m (to be implemented)
 
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856187156_image.png)
 
@@ -97,65 +86,16 @@ B.4 n:m (to be implemented)
  Multiple accounts send money to other multiple accounts. The sender accounts may have unobvious relationships.
 
 
-
-
-
-
-
-
-B5. Stacked n:m (to be implemented)
+## B5. Stacked n:m (to be implemented)
 
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856218795_image.png)
-
 
  Sequential n:m patterns.
 
 
-
-
-
-
-
-
-
 ----------
-Output File Format
 
-
-- Transactions (tx.csv) and Cash transactions (cash_tx.csv)
-  - Transaction ID
-  - Sender ID
-  - Receiver ID
-  - Transaction type
-  - Number of aggregated transactions (should be 1)
-  - Transaction amount
-  - Start simulation timestamp
-  - End simulation timestamp
-- Alerts (alerts.csv)
-  - Alert ID
-  - Transaction ID
-  - Sender account ID
-  - Sender customer ID
-  - Transaction date (YYYYMMDD)
-  - Alert type
-  - Account organization type
-  - Fraud or not
-- Accounts (accounts.csv)
-  - Account ID
-  - Customer ID
-  - Initial balance
-  - Start timestamp
-  - End timestamp
-  - Country code
-  - Business type
-  - Suspicious flag
-  - Fraud flag
-  - modelID
-
-
-
-----------
-An example of transaction network
+An example of a transaction network
 
 
 Parameters
