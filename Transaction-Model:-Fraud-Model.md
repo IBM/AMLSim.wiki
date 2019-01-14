@@ -5,15 +5,14 @@ Fraud Transaction Model
 ## 1. Fan-out (single sender and multiple receivers)
   A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
 
-![](https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856060819_image.png)
-
 Parameters: 
-
 - simulation step range (start - end)
 - transaction scheduling model
   - simultaneous
   - sequential with the fixed interval
   - random
+
+<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856060819_image.png" width="320px">
 
 
 ## 2. Fan-in (multiple senders and single receiver)
