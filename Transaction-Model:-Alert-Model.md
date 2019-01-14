@@ -1,4 +1,4 @@
-Fraud Transaction Model
+This page describes alert (fraud) transaction models.
 
 ## Implementation
 The Java implementation of fraud transaction models is in the `src/amlsim/model/fraud/` directory (amlsim.model.fraud package).
@@ -9,6 +9,12 @@ The Java implementation of fraud transaction models is in the `src/amlsim/model/
 - `BipartiteTransactionModel.java`: bipartite
 - `StackTransactionModel.java`: stacked bipartite
 - `RandomTransactionModel.java`: random transactions
+
+All alert model classes must have these following methods:
+- `getType`: Return transaction type description
+- `setSchedule`: Set transaction schedules from a schedule model ID
+- `sendTransactions`: Create and send transactions within members of the alert.
+
 
 ## Parameters
 - simulation step range (start - end)
