@@ -1,4 +1,4 @@
-This page describes alert (fraud) transaction models.
+This page describes alert (fraud) transaction models. See [this page](https://github.com/IBM/AMLSim/wiki/Alerts-and-Frauds) for the definition of "alert" and "fraud".
 
 ## Implementation
 The Java implementation of fraud transaction models is in the `src/amlsim/model/fraud/` directory (amlsim.model.fraud package).
@@ -43,9 +43,7 @@ All alert model classes must have these following methods:
 <img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856154751_image.png" width="320px">
 
 
-
-
-## 4 Bipartite
+## 4. Bipartite
  Multiple accounts send money to other multiple accounts. The sender accounts may have unobvious relationships.
 
 <img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856187156_image.png" width="320px">
