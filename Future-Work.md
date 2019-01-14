@@ -1,4 +1,4 @@
-Note: See [Issues](https://github.com/IBM/AMLSim/issues)
+Note: See [Issues - enhancement](https://github.com/IBM/AMLSim/labels/enhancement)
 
 # New Features
 
