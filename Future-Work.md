@@ -1,7 +1,6 @@
-Note: See [Issues - enhancement](https://github.com/IBM/AMLSim/labels/enhancement)
 
 # New Features
-
+See [Issues - enhancement](https://github.com/IBM/AMLSim/labels/enhancement)
 
 # Refactoring
 - Call methods of MASON directory (without PaySim library)
