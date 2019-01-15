@@ -1,6 +1,8 @@
 
 # Background
-AMLSim is a multi-agent simulator for AML. It can generate sophisticated dynamic transaction networks with customizable transaction amount and behavior types of sender and receiver accounts and fraud groups.
+The transaction monitoring systems (TMS) such as Prime, Mantas, and Actimize issue "alerts" by the rules. However, only 5% of alerts are actually "fraud" (SAR), and the rest of alerts are "false alert."
+
+AMLSim generates alerts with labels for supervised learning, and users can use the generated data to evaluate their machine learning models to detect SAR alerts. It generates sophisticated dynamic transaction networks with customizable transaction amount and behavior types of sender and receiver accounts and fraud groups.
 
 
 # Approach
