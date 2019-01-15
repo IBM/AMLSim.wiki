@@ -6,37 +6,44 @@ Normal Agent (Account) Behavior Model
   - Example: Purchase of a house, car or other expensive merchandises.
   - The originator or beneficiary can be a company or an institution.
 
-## 2. Fan-out
+![1_single](https://user-images.githubusercontent.com/7017528/51157051-86277b80-18c1-11e9-930a-e2f763f446f9.png)
 
+
+## 2. Fan-out
 - A trusted account sends money to other accounts.
   - Example: Company --> Employees (salary)
 
-## 3. Fan-in
+![2_fanout](https://user-images.githubusercontent.com/7017528/51157052-86277b80-18c1-11e9-8734-cc06ec9f6883.png)
 
+
+## 3. Fan-in
 - A trusted account receives money from other accounts.
   - Example 1: Citizen --> Government (taxes or public utility charges)
   - Example 2: Supporter --> Organization (donations)
 
-## 4. Mutual
+![3_fanin](https://user-images.githubusercontent.com/7017528/51157053-86277b80-18c1-11e9-9b60-e2fb7c1e0860.png)
 
+
+## 4. Mutual
 - Near to cycle, but each transaction does not fit the AML rules.
   - Transaction dates may have a great difference.
   - Loan or debt.
 
-## 5. Forward
+![4_mutual](https://user-images.githubusercontent.com/7017528/51157054-86c01200-18c1-11e9-920e-c3df99ea2e13.png)
 
+
+## 5. Forward
 - When a (trusted) account receives money, it sends other accounts immediately.
+
+![5_forward](https://user-images.githubusercontent.com/7017528/51157055-86c01200-18c1-11e9-943f-f7885c5f4085.png)
 
 
 ## 6. Periodical
-
 - Send (almost) the same amount of money to the same account periodically.
   - ex. Allowance or salary
   - The originator and beneficiary should have close relationships.
 
-
-
-
+![6_periodical](https://user-images.githubusercontent.com/7017528/51157056-86c01200-18c1-11e9-8d78-1f06df968f06.png)
 
 
 
