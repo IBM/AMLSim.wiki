@@ -26,14 +26,14 @@ Normal Agent (Account) Behavior Model
 
 ## 4. Mutual
 - Near to cycle, but each transaction does not fit the AML rules.
-  - Transaction dates may have a great difference.
+  - Transaction dates may have a significant difference.
   - Loan or debt.
 
 <img src="https://user-images.githubusercontent.com/7017528/51157054-86c01200-18c1-11e9-920e-c3df99ea2e13.png" width="320px">
 
 
 ## 5. Forward
-- When a (trusted) account receives money, it sends other accounts immediately.
+- When a (trusted) account receives money, it sends the same amount of money to another account immediately.
 
 <img src="https://user-images.githubusercontent.com/7017528/51157055-86c01200-18c1-11e9-943f-f7885c5f4085.png" width="320px">
 
@@ -41,7 +41,7 @@ Normal Agent (Account) Behavior Model
 
 ## 6. Periodical
 - Send (almost) the same amount of money to the same account periodically.
-  - ex. Allowance or salary
+  - Ex. Allowance or salary
   - The originator and beneficiary should have close relationships.
 
 <img src="https://user-images.githubusercontent.com/7017528/51157056-86c01200-18c1-11e9-8d78-1f06df968f06.png" width="320px">
