@@ -4,7 +4,9 @@ Welcome to the AMLSim wiki!
 # Contents
 
 ## Introduction
-[[Overview]]: The background, goal, and architecture of AMLSim
+- [[Overview]]: The background, goal, and architecture of AMLSim
+- [[Alerts and Frauds]]: The definitions of alerts and frauds
+- [[Input and Output Files]]: Input parameter files and output data files
 
 ## Transaction Models
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Model)
@@ -15,5 +17,5 @@ Welcome to the AMLSim wiki!
 ## Evaluation Results from Generated Transaction Graphs
 - [Statistical Features](https://github.com/IBM/AMLSim/wiki/Results:-Statistical-Graph-Features)
 - [Graph-Powered Machine Learning](https://github.com/IBM/AMLSim/wiki/Results:-Model-Performances-in-GPML)
-- [Runtim Performance](https://github.com/IBM/AMLSim/wiki/Results:-Runtime-Performance-of-Graph-Generations)
+- [Runtime Performance](https://github.com/IBM/AMLSim/wiki/Results:-Runtime-Performance-of-Graph-Generations)
 
