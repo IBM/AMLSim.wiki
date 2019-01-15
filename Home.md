@@ -5,6 +5,7 @@ Welcome to the AMLSim wiki!
 
 ## Introduction
 - [[Overview]]: The background, goal, and architecture of AMLSim
+- [[Directory Structure]]: Directory and file locations and descriptions
 - [[Alerts and Frauds]]: The definitions of alerts and frauds
 - [[Input and Output Files]]: Input parameter files and output data files
 
