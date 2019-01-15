@@ -7,4 +7,4 @@ Welcome to the AMLSim wiki!
 [[Overview]]: The background, goal, and architecture of AMLSim
 
 ## Transaction Model
-[Normal Transaction Model](Transaction Model: Normal Model)
+[Normal Transaction Model](Transaction-Model:-Normal-Model)
