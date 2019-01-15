@@ -1,8 +1,6 @@
 
 # Background
-Transaction monitoring systems (TMS) such as Prime, Mantas, and Actimize issue "alerts" by the TMS rules. However, only 5% of issued alerts are actually "fraud" (SAR), and the rest of alerts are called "false alert." AMLSim generates alerts imitating such TMS rules with fraud labels for supervised learning, and users can use the generated data to evaluate their machine learning models to detect SAR alerts with higher accuracy.
-
-It generates sophisticated dynamic transaction networks with customizable transaction amount and behavior types of sender and receiver accounts and fraud groups.
+Transaction monitoring systems (TMS) such as Prime, Mantas, and Actimize issue "alerts" by the TMS rules. However, only 5% of alerts are actually "frauds" (SAR), and the rest of alerts are not actual frauds and called "false alert." AMLSim generates alerts imitating such TMS rules with fraud labels for supervised learning, and users can use the generated data to evaluate their machine learning models to detect SAR alerts with higher accuracy.
 
 
 # Approach
@@ -20,6 +18,8 @@ The simulator has two components: "Transaction Network Generator" and "Transacti
 
 
 ## Transaction Graph Generator
+The transaction graph generator is a Python program which creates a transaction network structure.
+
 1. First, it Generates all accounts with attributes (e.g. country and business type).
 2. Next, it constructs the base transaction graph from the degree distribution parameter file. 
 3. It constructs the whole transaction graph with alert transaction patterns. It creates a whole transaction graph with accounts (vertices) and transactions (edges) and then loads parameter files and adds properties to all accounts.
@@ -28,7 +28,7 @@ The simulator has two components: "Transaction Network Generator" and "Transacti
 
 
 ## Transaction Simulator
-In the transaction simulator, each account as an agent sends money to neighbor accounts.
+The transaction simulator is a multi-agent simulation program to simulate transactions.
 
-It constructs account and fraud (alert) group objects at the beginning of the simulation from the generated transaction graph with alert patterns.
-In each simulation step, all accounts make transactions with the neighbor accounts.
+1. It constructs account and alert group objects from the generated transaction graph with alert patterns.
+2. It iterates the simulation step. In each simulation step, account agents make transactions with their neighbor accounts.
