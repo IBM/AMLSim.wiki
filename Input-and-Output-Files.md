@@ -62,7 +62,7 @@ CREDIT,10
 DEPOSIT,15
 CHECK,20
 ```
-In this case, "WIRE" transaction will appear with 10% probability (5 / (5+10+15+20) = 0.1)
+In this case, the "WIRE" transaction will appear with a probability of 10% (5 / (5+10+15+20) = 0.1).
 
 # Intermediate Files
 Output files of the transaction graph generator. Some of them are used for the transaction simulator or other applications. See CSV files under `outputs` directory.
