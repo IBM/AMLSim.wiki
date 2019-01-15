@@ -19,18 +19,13 @@ The simulator has two components: "Transaction Network Generator" and "Transacti
 
 ## Transaction Graph Generator
 1. First, it Generates all accounts with attributes (e.g. country and business type).
-2. Next, it constructs base transaction network from the degree distribution parameter file. 
-3. It constructs a transaction network with suspicious patterns. 
-  a. It creates a whole transaction network with accounts (vertices) and transactions (edges).
-  b. It loads parameter files and adds properties to all accounts.
+2. Next, it constructs the base transaction graph from the degree distribution parameter file. 
+3. It constructs the whole transaction graph with alert transaction patterns. It creates a whole transaction graph with accounts (vertices) and transactions (edges) and then loads parameter files and adds properties to all accounts.
 
 ![tx_network](https://user-images.githubusercontent.com/7017528/51179312-7717ec00-1908-11e9-938f-840ba200514c.png)
 
 
 ## Transaction Simulator
-Determine destinations, timestamps, and amounts of transactions from parameter files and network structures with an agent-based simulation.
-It creates account and fraud (alert) group objects at the beginning of simulations from the result of the network generator.
-Fraud groups have involving account objects.
-In each simulation step, accounts and fraud groups create transaction objects with timestamps and amounts.
-The timestamp and amount are computed from the attributes of accounts like behavior model, business type and country.
-Accounts in fraud groups perform transactions in a particular model.
+Determine destinations, timestamps, and amounts of transactions from parameter files and graph structures with an agent-based simulation.
+It constructs account and fraud (alert) group objects at the beginning of the simulation from the generated transaction graph with alert patterns.
+In each simulation step, accounts and alerts make transactions with some properties such as the timestamp and amount. The timestamp and amount are computed from the attributes of accounts like behavior model, business type and country.
