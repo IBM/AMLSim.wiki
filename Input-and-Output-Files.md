@@ -1,12 +1,40 @@
 # Input (Parameter) Files
 
 ## Account List (accounts.csv)
+- `count` Number of accounts
+- `min_balance` Minimum initial balance
+- `max_balance` Maximum initial balance
+- `start_day` The day when the account is opened
+- `end_day` The day when the account is closed
+- `country` Alpha-2 country code
+- `business_type` business type
+- `suspicious` Suspicious account or not (currently unused)
+- `model` Account behavior model ID (See also `AbstractTransactionModel.java`)
+  - 0: Single transactions
+  - 1: Fan-out
+  - 2: Fan-in
+  - 3: Mutual
+  - 4: Forward
+  - 5: Periodical
 
 ## Degree Distribution List (degree.csv)
+This CSV file has three columns with headers: `Count`, `In-degree` and `Out-degree`.
+Each CSV row indicates how many account vertices with certain in(out)-degrees should be generated.
+
+Here is an example of degree.csv.
+```
+Count,In-degree,Out-degree
+0,2,2
+1,1,1
+2,2,2
+```
+From this parameter file, the transaction graph generator generates a directed graph with five vertices (accounts) and five edges. Two of five vertices has no outgoing edges and two of five vertices has no incoming edges (these two vertices might be same).
 
 ## Alert Pattern List (alertPatterns.csv)
 
+
 ## Transaction Type List (transactionType.csv)
+
 
 # Intermediate Files
 Output files of the transaction graph generator. Some of them are used for the transaction simulator or other applications. See CSV files under `outputs` directory.
