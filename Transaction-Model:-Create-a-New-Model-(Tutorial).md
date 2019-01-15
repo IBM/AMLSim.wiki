@@ -1,4 +1,4 @@
-How to define a new alert transaction model
+How to create a new alert transaction model
 
 # 1. Edit a Python script
 First, you need to add a function to `transaction_graph_generator.py` to register a new fraud model.
