@@ -1,23 +1,25 @@
 
 # Background
-Transaction simulator
+AMLSim is a multi-agent simulator for AML. It can generate sophisticated dynamic transaction networks with customizable transaction amount and behavior types of sender and receiver accounts and fraud groups.
+
 
 # Approach
-Generate transaction network structure in Python/NetworkX before running simulations.
-- Define some suspicious patterns such as cycle, fan-in/out, common senders/receivers (non-obvious relationships)
-Consider the whole transaction network structure as well as suspicious patterns.
-- Timestamps and other transaction properties are key to suspicious patterns
-- Generate suspicious groups consist of several clients
-Make transaction simulation more deterministic
-- Transaction amount, timestamp, sender, and receiver
-- All transaction properties and sender/receivers should be defined at NetworkX
-
+First, it generates a transaction network in Python/NetworkX.
+- It defines some alert (or fraud) transaction patterns such as cycle, fan-in/out, bipartite network with non-obvious relationships as well as the whole transaction network structure.
+- It also generates timestamps, amounts and other transaction properties.
+Then, it performs a transaction simulation.
+- Each account sends money to the destination accounts determined in the transaction network generation.
+- Some accounts involved in the alert transaction patterns send money to each other.
 
 # Architecture
 The simulator has two components: "Transaction Network Generator" and "Transaction Simulator"
 
 ## Transaction Network Generator
-Generate all accounts with attributes (e.g. country and business type), transaction network topology from parameter files. It generates transaction networks with suspicious patterns. First, it creates a whole transaction network with accounts (vertices) and transactions (edges). Then, it inputs parameter files and sets properties to all accounts.
+1. First, it Generates all accounts with attributes (e.g. country and business type).
+2. Next, it constructs base transaction network from the degree distribution parameter file. 
+3. It constructs a transaction network with suspicious patterns. 
+  a. It creates a whole transaction network with accounts (vertices) and transactions (edges).
+  b. It loads parameter files and adds properties to all accounts.
 
 ## Transaction Simulator
 Determine destinations, timestamps, and amounts of transactions from parameter files and network structures with an agent-based simulation.
