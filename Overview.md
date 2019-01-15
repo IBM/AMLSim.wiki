@@ -28,6 +28,7 @@ The simulator has two components: "Transaction Network Generator" and "Transacti
 
 
 ## Transaction Simulator
-Determine destinations, timestamps, and amounts of transactions from parameter files and graph structures with an agent-based simulation.
+In the transaction simulator, each account as an agent sends money to neighbor accounts.
+
 It constructs account and fraud (alert) group objects at the beginning of the simulation from the generated transaction graph with alert patterns.
-In each simulation step, accounts and alerts make transactions with some properties such as the timestamp and amount. The timestamp and amount are computed from the attributes of accounts like behavior model, business type and country.
+In each simulation step, all accounts make transactions with the neighbor accounts.
