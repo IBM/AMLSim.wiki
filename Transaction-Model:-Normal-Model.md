@@ -1,8 +1,7 @@
 
 Normal Agent (Account) Behavior Model
 
-## 1. Single transaction
-
+## 1. Single
 - An account makes a transaction to each neighbor account once.
   - Example: Purchase of a house, car or other expensive merchandises.
   - The originator or beneficiary can be a company or an institution.
