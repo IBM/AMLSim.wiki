@@ -1,8 +1,6 @@
 
 # Background
-PaySim (agent-based transaction simulator) selects action type, sender, receiver, and transaction amount randomly and it will never create graph structures.
-We cannot generate transaction networks or patterns only adjusting parameter files.
-We need to replace the randomness with more sophisticated behavior models.
+Transaction simulator
 
 # Approach
 Generate transaction network structure in Python/NetworkX before running simulations.
