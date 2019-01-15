@@ -1,6 +1,9 @@
+An "alert" is issued by the rules of transaction monitoring system (TMS) such as Prime, Mantas, and Actimize.
+However, only 5% of alerts are actually "fraud" (SAR) and the rest of alerts are "false alert".
+AMLSim generates alerts with labels for supervised learning, and users can use the generated data to evaluate their machine learning models to detect SAR alerts.
 
-# Definitions of "Alert" and "Fraud"
-An "Alert" is a group of transactions and accounts. Transactions of an alert form a characteristic graph.
+# Definitions of "Alert" and "Fraud" in AMLSim
+"Alert" is a group of transactions and accounts. Transactions of an alert form a characteristic graph.
 An alert with fraudulent transactions and accounts is called "Fraud". Some alerts are frauds and others are not (called "false alert").
 
 
