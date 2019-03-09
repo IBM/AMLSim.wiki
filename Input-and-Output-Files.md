@@ -76,8 +76,8 @@ Output files of the transaction graph generator. Some of them are used for the t
     - The account sets performing suspicious transactions
 
 ## Simulator log CSV
-Transaction list from accounts
-- `step` Simulation step (timestamp)280,0.0,0.0,15349,0.0,147.8,0,-1
+Transaction CSV list from the simulator
+- `step` Simulation step (timestamp)
 - `type` Transaction type
 - `amount` Transaction amount
 - `nameOrig` Origin (sender) account ID
