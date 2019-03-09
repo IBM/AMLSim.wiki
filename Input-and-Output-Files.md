@@ -66,12 +66,29 @@ In this case, the "WIRE" transaction will appear with a probability of 10% (5 / 
 
 # Intermediate Files
 Output files of the transaction graph generator. Some of them are used for the transaction simulator or other applications. See CSV files under `outputs` directory.
+- Simulator log CSV: [SimulationName]/[SimulationName]_log.csv
+    - Raw transaction simulator log
 - accounts.csv
     - Accounts and their properties list (vertex list of transaction graph)
 - transactions.csv
     - Transaction list (edge list of transaction graph)
 - fraudgroup.csv
     - The account sets performing suspicious transactions
+
+## Simulator log CSV
+Transaction list from accounts
+- `step` Simulation step (timestamp)280,0.0,0.0,15349,0.0,147.8,0,-1
+- `type` Transaction type
+- `amount` Transaction amount
+- `nameOrig` Origin (sender) account ID
+- `oldbalanceOrg` Balance of the origin account before transaction
+- `newbalanceOrig` Balance of the origin account after transaction
+- `nameDest` Destination (receiver) account ID
+- `oldbalanceDest` Balance of the destination account before transaction
+- `newbalanceDest` Balance of the destination account after transaction
+- `isFraud` Whether this transaction is a fraud
+- `alertID` Alert ID of this transaction (-1 if it is not alerted)
+
 
 ## accounts.csv
 Vertex (account) list of the generated transaction network
