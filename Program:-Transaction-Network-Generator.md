@@ -8,7 +8,7 @@ Transaction network generator is a Python script to generate a network topology 
 1. Output list files for accounts, transactions, and alerts.
 
 ## How to run
-See [here](python scripts/transaction_graph_generator.py [PropFile] [DegreeFile] [TransactionTypeFile]) for more details.
+See [here](https://github.com/IBM/AMLSim/wiki/Running-AMLSim#launch-the-python-script) for more details.
 ```
 python scripts/transaction_graph_generator.py [PropFile] [DegreeFile] [TransactionTypeFile]
 ```
