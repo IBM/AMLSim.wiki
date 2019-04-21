@@ -10,6 +10,9 @@ Welcome to the AMLSim wiki!
 - [[Alerts and Frauds]]: The definitions of alerts and frauds
 - [[Input and Output Files]]: Input parameter files and output data files
 
+## Programs / Tools
+- [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
+
 ## Transaction Models
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Model)
 - [Alert (Fraud) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
