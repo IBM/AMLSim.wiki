@@ -121,36 +121,34 @@ Alert (suspicious) account and customer list
 # Output Files
 
 ## Transactions (tx.csv) and Cash transactions (cash_tx.csv)
-  - Transaction ID
-  - Sender ID
-  - Receiver ID
-  - Transaction type
-  - Number of aggregated transactions (should be 1)
-  - Transaction amount
-  - Start simulation timestamp
-  - End simulation timestamp
+  - `TXN_ID` Transaction ID (int)
+  - `ACCOUNT_ID` Sender ID (int)
+  - `COUNTER_PARTY_ACCOUNT_NUM` Receiver ID (int)
+  - `TXN_SOURCE_TYPE_CODE` Transaction type (string)
+  - `tx_count` Number of aggregated transactions (should be 1)
+  - `TXN_AMOUNT_ORIG` Transaction amount (float)
+  - `start` Simulation step when the transaction is done (int)
+  - `end` End simulation timestamp (same value as `start`)
 
 ## Alerts (alerts.csv)
-  - Alert ID
-  - Transaction ID
-  - Sender account ID
-  - Sender customer ID
-  - Transaction date (YYYYMMDD)
-  - Alert type
-  - Account organization type
-  - Fraud or not
+  - `ALERT_KEY` Alert ID (int)
+  - `ALERT_TEXT` Alert code (int)
+  - `ACCOUNT_ID` main account ID (int)
+  - `CUSTOMER_ID` main customer ID (string)
+  - `EVENT_DATE` Transaction date (YYYYMMDD)
+  - `CHECK_NAME` Alert transaction type (string)
+  - `Organization_Type` Account organization type (string)
+  - `Escalated_To_Case_Investigation` Whether this alert is fraud (YES) or false alert (NO)
 
 ## Accounts (accounts.csv)
-  - Account ID
-  - Customer ID
-  - Initial balance
-  - Start timestamp
-  - End timestamp
-  - Country code
-  - Business type
-  - Suspicious flag
-  - Fraud flag
-  - modelID
-
-
+  - `ACCOUNT_ID` Account ID (int)
+  - `PRIMARY_CUSTOMER_ID` Customer ID (string)
+  - `init_balance` Initial balance (float)
+  - `start` Start timestamp (int)
+  - `end` End timestamp (int)
+  - `country` Country code (string)
+  - `business` Business type (string)
+  - `suspicious` Whether this account is suspicious (boolean)
+  - `isFraud` Whether this account is fraud (boolean)
+  - `modelID` Transaction behavior model code (int)
 
