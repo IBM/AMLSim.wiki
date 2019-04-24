@@ -14,6 +14,8 @@ Welcome to the AMLSim wiki!
 - [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
 - [Transaction Simulator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Simulator)
 - [Transaction Log Converter](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Log-Converter)
+- [Statistical Distribution Visualizer](https://github.com/IBM/AMLSim/wiki/Program:-Statistical-Distribution-Visualizer)
+- [JanusGraph Loader](https://github.com/IBM/AMLSim/wiki/Program:-JanusGraph-Loader)
 
 ## Transaction Models
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Model)
