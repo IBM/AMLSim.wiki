@@ -1,3 +1,5 @@
+In order to generate your data set with AMLSim, you firstly prepare for the input parameter file to run the simulator. The specification for the input parameter file is as follows, and then the specification for generated data set as output is as follows. 
+
 # Input (Parameter) Files
 
 ## Account List (accounts.csv)
