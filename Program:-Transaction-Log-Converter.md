@@ -2,11 +2,11 @@ Transaction log converter is a Python script to convert a raw log file from the 
 
 
 # Requirements
-- NetworkX 1.10 (2.0 or later will not work)
+- Python package
+  - NetworkX 1.10 (2.0 or later will not work)
 
 
 # How to run
-See [here](https://github.com/IBM/AMLSim/wiki/Running-AMLSim#launch-the-python-script) for more details.
 
 ```bash
 python scripts/convert_logs.py [ConfFile] [TransactionLog]
@@ -19,4 +19,9 @@ Example:
 ```bash
 python scripts/convert_logs.py convert.ini outputs/sample/sample_log.csv
 ```
+
+After running this script, the following converted files can be found at the `outputs` directory. See [here](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#output-files) for the schema of these files.
+- `accounts.csv`: Account list
+- `tx.csv`: Transaction list
+- `alerts.csv`: Alert list
 

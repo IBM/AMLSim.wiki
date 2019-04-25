@@ -3,7 +3,7 @@ Statistical distribution visualizer is a Python script to plot the following sta
 - Account degree distribution
 - Weakly connected component size distribution
 - Clustering coefficient transition
-- Diameter and average path lengt
+- Diameter and average path length
 - Number of total alert patterns
 
 
@@ -15,9 +15,10 @@ Statistical distribution visualizer is a Python script to plot the following sta
 ```bash
 python scripts/visualize/plot_distributions.py [TxCSV] [PropINI] [AlertParamCSV]
 ```
-- `TxCSV`: Converted transaction CSV path with [[Transaction Log Converter]]
-- `PropINI`: Configuration file `prop.ini`
-- `AlertParamCSV`: Parameter CSV file for alerts
+- `TxCSV`: Converted transaction CSV path with [[Transaction Log Converter]] (e.g. `outputs/tx.csv`)
+- `PropINI`: Configuration file `prop.ini` (same configuration file of [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator))
+- `AlertParamCSV`: Parameter CSV file for alerts (e.g. `paramFiles/alertPatterns.csv`)
+
 
 Example:
 ```bash
@@ -26,7 +27,7 @@ python scripts/visualize/plot_distributions.py outputs/tx.csv prop.ini paramFile
 
 
 # Results
-After running this script, the following six image files can be found at `outputs` directory. See [[Data-Set]] for more examples.
+After running this script, the following six image files can be found at `outputs` directory. See [here](https://github.com/IBM/AMLSim/wiki/Data-Set#statistical-distributions) for more examples.
 
 |Description|Output Image|
 | ---- | ---- |
