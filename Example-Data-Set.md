@@ -1,4 +1,6 @@
-For ease of use, we provide a sample data set that you can use for your purposes such as performance evaluation, etc.  Please note that all the generated data can not really reflect real data. In order to align simulated data with real data, you need to tune all the simulation parameters. It would be helpful if communities could contribute to such efforts. 
+For ease of use, we provide a sample data set that you can use for your purposes such as performance evaluation, etc.  
+
+** Disclaimer: Please note that all the generated data do not reflect real data. In order to align simulated data with real data, you need to tune all the simulation parameters. It would be helpful if communities could contribute to such efforts. 
 
 Examples of data sets are as follows. 
 
