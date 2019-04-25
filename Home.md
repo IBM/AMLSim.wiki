@@ -24,7 +24,7 @@ Welcome to the AMLSim wiki!
 - [Tutorial: Crete New Alert Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Create-a-New-Model-(Tutorial))
 
 ## Download Sample Data Set
-- [Data Set](https://github.com/IBM/AMLSim/wiki/Data-Set)
+- [Download Sample Data Set](https://github.com/IBM/AMLSim/wiki/Download-Example-Data-Set)
 
 ## Evaluation Results from Generated Transaction Graphs
 - [Statistical Features](https://github.com/IBM/AMLSim/wiki/Results:-Statistical-Graph-Features)
