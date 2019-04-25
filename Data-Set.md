@@ -8,22 +8,10 @@ Examples of data sets are as follows.
 - [100K-10M](#100k-10m-100k-accounts-10m-transactions): 100K accounts, 10M transactions
 - [1M-100M](#1m-100m-1m-accounts-100m-transactions) 1M accounts, 100M transactions
 
----
-
-# Execution Environment
-- Hardware
-  - CPU: Intel(R) Xeon(R) CPU E5-2660 0 @ 2.20GHz, total 16 cores (8 cores, 2 sockets)
-  - RAM: 378GB DDR3 1333MHz
-- Software
-  - OS: CentOS release 6.7 (Final)
-  - GCC: version 5.2.1 20150902 (Red Hat 5.2.1-2)
-  - Python: 2.7.12
-  - Java: 1.8.0_71 OpenJDK 64-Bit Server VM (build 25.71-b15, mixed mode)
-
 
 
 ---
-# Performance Results
+# Example Data Set  
 
 | Data Name | File Size (gzip or 7zip) | Number of Vertices (Accounts) | Number of Edges (Transactions) | Number of Fraud Patterns (fan_in + fan_out + cycle) | AMLSim Execution Time (s) |
 | -------- | -------- | --------: | --------: | --------| --------: |
@@ -92,4 +80,16 @@ Examples of data sets are as follows.
 | ---- | ---- | ---- |
 | ![cc](images/stat/1M/cc.png) | ![diameter](images/stat/1M/diameter.png) | ![alert](images/stat/1M/alert.png) |
 
+
+---
+
+# Execution Environment
+- Hardware
+  - CPU: Intel(R) Xeon(R) CPU E5-2660 0 @ 2.20GHz, total 16 cores (8 cores, 2 sockets)
+  - RAM: 378GB DDR3 1333MHz
+- Software
+  - OS: CentOS release 6.7 (Final)
+  - GCC: version 5.2.1 20150902 (Red Hat 5.2.1-2)
+  - Python: 2.7.12
+  - Java: 1.8.0_71 OpenJDK 64-Bit Server VM (build 25.71-b15, mixed mode)
 
