@@ -3,21 +3,21 @@ Welcome to the AMLSim wiki!
 ---
 # Contents
 
-## Introduction
+## Introduction - Directory Structure and Data Schema 
 - [[Overview]]: The background, goal, and architecture of AMLSim
 - [[Directory Structure]]: Directory and file locations and descriptions
-- [[Running AMLSim]]: Commands to run AMLSim workflow
 - [[Alerts and Frauds]]: The definitions of alerts and frauds
 - [[Data Schema for Input Parameters and Generated Data Set]]: Input parameter files and output data files
 
-## Programs / Tools
+## Information for End Users 
+- [[Running AMLSim]]: Commands to run AMLSim workflow
 - [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
 - [Transaction Simulator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Simulator)
 - [Transaction Log Converter](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Log-Converter)
 - [Statistical Distribution Visualizer](https://github.com/IBM/AMLSim/wiki/Program:-Statistical-Distribution-Visualizer)
-- [JanusGraph Loader](https://github.com/IBM/AMLSim/wiki/Program:-JanusGraph-Loader)
+- [(Optional) JanusGraph Loader](https://github.com/IBM/AMLSim/wiki/Program:-JanusGraph-Loader)
 
-## Transaction Models
+## Information for Simulation Developers 
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Model)
 - [Alert (Fraud) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
 - [Cash Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Cash-Model)
