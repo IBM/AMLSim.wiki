@@ -23,7 +23,7 @@ Welcome to the AMLSim wiki!
 - [Cash Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Cash-Model)
 - [Tutorial: Crete New Alert Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Create-a-New-Model-(Tutorial))
 
-## Sample Data Set
+## Download Sample Data Set
 - [Data Set](https://github.com/IBM/AMLSim/wiki/Data-Set)
 
 ## Evaluation Results from Generated Transaction Graphs
