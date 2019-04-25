@@ -1,5 +1,19 @@
 In order to generate your data set with AMLSim, you firstly prepare for the input parameter file to run the simulator. The specification for the input parameter file is as follows, and then the specification for generated data set as output is as follows. 
 
+---
+- [Input Files](#input-parameter-files)
+  - [Account List](#account-list-accountscsv)
+  - [Degree Distribution List](#degree-distribution-list-degreecsv)
+  - [Alert Pattern List](#alert-pattern-list-alertpatternscsv)
+  - [Transaction Type List](#transaction-type-list-transactiontypecsv)
+- [Output Files](#output-files)
+  - [Account List](#accounts-accountscsv)
+  - [Transaction List](#transactions-txcsv-and-cash-transactions-cash_txcsv)
+  - [Alert List](#alert-alertscsv)
+
+---
+
+
 # Input (Parameter) Files
 
 ## Account List (accounts.csv)
@@ -64,65 +78,15 @@ CREDIT,10
 DEPOSIT,15
 CHECK,20
 ```
-In this case, the "WIRE" transaction will appear with a probability of 10% (5 / (5+10+15+20) = 0.1).
-
-# Intermediate Files
-Output files of the transaction graph generator. Some of them are used for the transaction simulator or other applications. See CSV files under `outputs` directory.
-- Simulator log CSV: [SimulationName]/[SimulationName]_log.csv
-    - Raw transaction simulator log
-- accounts.csv
-    - Accounts and their properties list (vertex list of transaction graph)
-- transactions.csv
-    - Transaction list (edge list of transaction graph)
-- fraudgroup.csv
-    - The account sets performing suspicious transactions
-
-## Simulator log CSV
-Transaction CSV list from the simulator
-- `step` Simulation step (timestamp)
-- `type` Transaction type
-- `amount` Transaction amount
-- `nameOrig` Origin (sender) account ID
-- `oldbalanceOrg` Balance of the origin account before transaction
-- `newbalanceOrig` Balance of the origin account after transaction
-- `nameDest` Destination (receiver) account ID
-- `oldbalanceDest` Balance of the destination account before transaction
-- `newbalanceDest` Balance of the destination account after transaction
-- `isFraud` Whether this transaction is a fraud
-- `alertID` Alert ID of this transaction (-1 if it is not alerted)
-
-
-## accounts.csv
-Vertex (account) list of the generated transaction network
-- `id` Account ID
-- `init_balance` Initial account balance
-- `start` Date when the account opened
-- `end` Date when the account closed
-- `country` Country of the account
-- `business` Business type of the account
-- `suspicious` Whether the account is suspicious
-- `fraud_id` Involving fraud transaction set ID
-
-## transactions.csv
-Edge (transaction) list of the generated transaction network
-- `id` Transaction ID
-- `src` Sender account ID
-- `dst` Receiver account ID
-- `amount` Transaction amount
-- `date` Transaction date
-
-## alerts.csv
-Alert (suspicious) account and customer list
-- `acctID` Account ID
-- `custID` Customer name
-- `category` Category code
-- `escalated` Whether it is escalated to "suspicious case" (YES/NO)
+In this case, the `WIRE` transaction will appear with the probability of **10%** (5 / (5+10+15+20) = 0.1).
 
 
 
 # Output Files
 
 ## Accounts (accounts.csv)
+
+### CSV Schema (Column Names)
   - `ACCOUNT_ID` Account ID (int)
   - `CUSTOMER_ID` Customer ID (string)
   - `INIT_BALANCE` Initial balance (float)
@@ -133,8 +97,16 @@ Alert (suspicious) account and customer list
   - `IS_SUSPICIOUS` Whether this account is suspicious (boolean)
   - `IS_FRAUD` Whether this account is fraud (boolean)
   - `TX_BEHAVIOR_ID` Transaction behavior model code (int)
+  - `LONGITUDE` (Optional) Longitude of the account location (float)
+  - `LATITUDE` (Optional) Latitude of the account location (float)
+
+### Example
+![accounts.csv](images/schema/output/accounts.png)
+
 
 ## Transactions (tx.csv) and Cash transactions (cash_tx.csv)
+
+### CSV Schema (Column Names)
   - `TX_ID` Transaction ID (int)
   - `SENDER_ACCOUNT_ID` Sender ID (int)
   - `RECEIVER_ACCOUNT_ID` Receiver ID (int)
@@ -145,7 +117,11 @@ Alert (suspicious) account and customer list
   - `IS_FRAUD` Whether this transaction is fraud (boolean)
   - `ALERT_ID` Alert ID which this transaction is involved in (int, -1 if this transaction is not alerted)
 
-## Alert transactions (alerts.csv)
+### Example
+![transactions.csv](images/schema/output/transactions.png)
+
+
+## Alert (alerts.csv)
   - `ALERT_ID` Alert ID (int)
   - `ALERT_TYPE` Alert type (string)
   - `IS_FRAUD` Whether this alert is fraud (boolean)
@@ -155,4 +131,7 @@ Alert (suspicious) account and customer list
   - `TX_TYPE` Transaction type (string)
   - `TX_AMOUNT` Transaction amount (float)
   - `TIMESTAMP` Date when the transaction is done (int)
+
+### Example
+![alerts.csv](images/schema/output/alerts.png)
 

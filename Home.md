@@ -8,7 +8,7 @@ Welcome to the AMLSim wiki!
 - [[Directory Structure]]: Directory and file locations and descriptions
 - [[Running AMLSim]]: Commands to run AMLSim workflow
 - [[Alerts and Frauds]]: The definitions of alerts and frauds
-- [[Input and Output Files]]: Input parameter files and output data files
+- [[Data Schema for Input Parameters and Generated Data Sets]]: Input parameter files and output data files
 
 ## Programs / Tools
 - [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
