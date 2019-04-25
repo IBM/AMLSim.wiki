@@ -13,6 +13,8 @@ Examples of data sets are as follows.
 ---
 # Example Data Set  
 
+Here is a list of example data set specially for performance evaluation. For your reference, we also added elapsed time to generate these data so that it would be helpful if you could execute AMLSim with your parameters. 
+
 | Data Name | File Size (gzip or 7zip) | Number of Vertices (Accounts) | Number of Edges (Transactions) | Number of Fraud Patterns (fan_in + fan_out + cycle) | AMLSim Execution Time (s) |
 | -------- | -------- | --------: | --------: | --------| --------: |
 | 100-10K | 48KB (gzip) | 100 | 10,000 | 1 (1 + 0 + 0) | 0.848 |
