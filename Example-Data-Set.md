@@ -2,7 +2,7 @@ For ease of use, we provide a sample data set that you can use for your purposes
 
 Examples of data sets are as follows. 
 
-- [100-10K](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions
+- [100-10K](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions ([100-10K](https://ibm.box.com/s/dh9fbn3fdei5sy3yp47vhau1xript5qk)) 
 - [1K-100K](#1k-100k-1k-accounts-100k-transactions): 1K accounts, 100K transactions
 - [10K-1M](#10k-1m-10k-accounts-1m-transactions): 10K accounts, 1M transactions
 - [100K-10M](#100k-10m-100k-accounts-10m-transactions): 100K accounts, 10M transactions
