@@ -8,7 +8,7 @@ Examples of data sets are as follows.
 - [100K-10M](#100k-10m-100k-accounts-10m-transactions): 100K accounts, 10M transactions
 - [1M-100M](#1m-100m-1m-accounts-100m-transactions) 1M accounts, 100M transactions
 
-
+For future work, we will generate 1 billion-edge transaction. Based on our performance evaluation with the above data set, we assume that it would take a couple of days to generate such a gigantic data set. 
 
 ---
 # Example Data Set  
