@@ -4,7 +4,7 @@ Examples of data sets are as follows.
 
 - [100-10K](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions ([Download](https://ibm.box.com/s/dh9fbn3fdei5sy3yp47vhau1xript5qk)) 
 - [1K-100K](#1k-100k-1k-accounts-100k-transactions): 1K accounts, 100K transactions
-- [10K-1M](#10k-1m-10k-accounts-1m-transactions): 10K accounts, 1M transactions
+- [10K-1M](#10k-1m-10k-accounts-1m-transactions): 10K accounts, 1M transactions [Download](https://ibm.box.com/s/aqdhp88goztqiyedhjpdu0skni50fatd)
 - [100K-10M](#100k-10m-100k-accounts-10m-transactions): 100K accounts, 10M transactions
 - [1M-100M](#1m-100m-1m-accounts-100m-transactions) 1M accounts, 100M transactions
 
