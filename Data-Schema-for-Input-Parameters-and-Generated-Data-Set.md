@@ -87,6 +87,8 @@ In this case, the `WIRE` transaction will appear with the probability of **10%**
 ## Accounts (accounts.csv)
 
 ### CSV Schema (Column Names)
+Note: **(optional)** columns will be added if the input account list file has the same column names.
+
   - `ACCOUNT_ID` Account ID (int)
   - `CUSTOMER_ID` Customer ID (string)
   - `INIT_BALANCE` Initial balance (float)
@@ -97,8 +99,20 @@ In this case, the `WIRE` transaction will appear with the probability of **10%**
   - `IS_SUSPICIOUS` Whether this account is suspicious (boolean)
   - `IS_FRAUD` Whether this account is fraud (boolean)
   - `TX_BEHAVIOR_ID` Transaction behavior model code (int)
-  - `LONGITUDE` (Optional) Longitude of the account location (float)
-  - `LATITUDE` (Optional) Latitude of the account location (float)
+  - `SEQ` **(optional)** account index (int)
+  - `FIRST_NAME` **(optional)** first name of the customer (string)
+  - `LAST_NAME` **(optional)** last name of the customer (string)
+  - `STREET_ADDR` **(optional)** detailed address including street name (string)
+  - `CITY` **(optional)** city name (string)
+  - `STATE` **(optional)** state name (string)
+  - `ZIP` **(optional)** zip code (string)
+  - `GENDER` **(optional)** gender (string)
+  - `PHONE_NUMBER` **(optional)** phone number (string)
+  - `BIRTH_DATE` **(optional)** birth date (string)
+  - `SSN` **(optional)** social security number (string)
+  - `LON` **(optional)** longitude of the address
+  - `LAT` **(optional)** latitude of the address
+
 
 ### Example
 ![accounts.csv](images/schema/output/accounts.png)
