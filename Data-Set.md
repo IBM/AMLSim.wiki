@@ -1,4 +1,6 @@
-Examples of data set
+For ease of use, we provide a sample data set that you can use for your purposes such as performance evaluation, etc.  Please note that all the generated data can not really reflect real data. In order to align simulated data with real data, you need to tune all the simulation parameters. It would be helpful if communities could contribute to such efforts. 
+
+Examples of data sets are as follows. 
 
 - [100-10K](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions
 - [1K-100K](#1k-100k-1k-accounts-100k-transactions): 1K accounts, 100K transactions
