@@ -1,4 +1,4 @@
-
+Here is a quick introduction on how you can run a series of processes in AMLSim. To understand each process in more details, you can check out pages for all the relevant components including transaction network generator, 
 
 
 ## Transaction Network Generator (Python)
