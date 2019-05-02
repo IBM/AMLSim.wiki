@@ -1,10 +1,11 @@
 
 Normal Agent (Account) Behavior Model
 
-## 1. Single
-- An account makes a transaction to each neighbor account once.
+## 1. Single Transaction
+- An account sends a transaction to each neighbor account once.
   - Example: Purchase of a house, car or other expensive merchandises.
-  - The originator or beneficiary can be a company or an institution.
+  - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B"). 
+- The account initially has a certain amount of money in its account called "INIT_BALANCE" (e.g.$1000) - which is determined by the initial stage of the simulator. Initial amounts are determined in a random way between specified amounts in the parameter file located at a file named "prop.ini" under the top directory of AMLSim. 
 
 <img src="https://user-images.githubusercontent.com/7017528/51157051-86277b80-18c1-11e9-930a-e2f763f446f9.png" width="320px">
 
