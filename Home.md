@@ -18,7 +18,7 @@ Welcome to the AMLSim wiki!
 - [(Optional) JanusGraph Loader](https://github.com/IBM/AMLSim/wiki/Program:-JanusGraph-Loader)
 
 ## Information for Simulation Developers 
-- [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Model)
+- [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)
 - [Alert (Fraud) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
 - [Cash Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Cash-Model)
 - [Tutorial: Crete New Alert Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Create-a-New-Model-(Tutorial))
