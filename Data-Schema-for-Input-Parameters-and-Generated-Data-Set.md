@@ -69,14 +69,14 @@ From this parameter file, the transaction graph generator generates a directed g
 
 ## Transaction Type List (transactionType.csv)
 This CSV file has two columns with header names: `Type`(transaction type name) and `Frequency`(frequency)
+We currently support 4 types, WIRE, CREDIT, DEPOSIT, and ACH. but since we don't have real data, we only generate a transaction of the WIRE type. Since we don't want to confuse users of this AMLSim, we simply put "TRANSFER" as a default type of transactions. "TRANSFER" is just a symbol name indicating that someone sends money to someone else. 
 
 Here is an example of transactionType.csv.
 ```
-Type,Frequency
+Type, Frequency
 WIRE,5
 CREDIT,10
 DEPOSIT,15
-CHECK,20
 ```
 In this case, the `WIRE` transaction will appear with the probability of **10%** (5 / (5+10+15+20) = 0.1).
 
