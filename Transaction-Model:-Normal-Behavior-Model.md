@@ -1,5 +1,5 @@
 
-Normal Agent (Account) Behavior Model
+Here is a description for Normal Agent (Account) Behavior Model.  Suspicious behavior model is described here. 
 
 ## 1. Single Transaction
 - An account sends a transaction to each neighbor account once.
