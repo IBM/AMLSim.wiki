@@ -9,21 +9,23 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 <img src="https://user-images.githubusercontent.com/7017528/51157051-86277b80-18c1-11e9-930a-e2f763f446f9.png" width="320px">
 
-We need to answer the following questions and update this model 
+**TODO:** We need to answer the following questions and update this model 
 - In the case of individual persons, people buy living goods every day with a debit card or credit card, send a living cost to their family with WIRE transaction on a monthly basis. There should be recurring behaviors. 
 - In the case of business accounts, the amount should be larger than individual accounts. In the case of car dealers, they buy used cars and re-sell them. In that case, their transaction amount is larger and might be fluctuated based on their business situations. 
 - In summary, each transaction amount and transaction frequency vary depending on whether it is individual or business.
 
 
 ## 2. Fan-out
-- A trusted account sends money to other accounts.
+- A trusted account sends transactions to other accounts in his/her neighborhoods. The order of the beneficiary accounts is currently determined in a random way.
   - Example: Company --> Employees (salary)
+  - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B").
+  - The amount of each transaction is same (current balance of the originator divided by the number of neighbors).
 
 <img src="https://user-images.githubusercontent.com/7017528/51157052-86277b80-18c1-11e9-8734-cc06ec9f6883.png" width="320px">
 
 
 ## 3. Fan-in
-- A trusted account receives money from other accounts.
+- A trusted account receives money from other accounts. The order of the originator accounts is currently determined in a random way.
   - Example 1: Citizen --> Government (taxes or public utility charges)
   - Example 2: Supporter --> Organization (donations)
 
@@ -31,9 +33,9 @@ We need to answer the following questions and update this model
 
 
 ## 4. Mutual
-- Near to cycle, but each transaction does not fit the AML rules.
-  - Transaction dates may have a significant difference.
-  - Loan or debt.
+- Two accounts send transactions to each other. It is near to a cycle transaction (one of alert transaction types), but each transaction does not fit the AML rules.
+  - Transaction dates may have a significant difference (e.g. one month).
+  - Example: Loan or debt.
 
 <img src="https://user-images.githubusercontent.com/7017528/51157054-86c01200-18c1-11e9-920e-c3df99ea2e13.png" width="320px">
 
@@ -46,7 +48,7 @@ We need to answer the following questions and update this model
 
 
 ## 6. Periodical
-- Send (almost) the same amount of money to the same account periodically.
+- Send (almost) the same amount of money to the same account periodically (e.g. one month).
   - Ex. Allowance or salary
   - The originator and beneficiary should have close relationships.
 

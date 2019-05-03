@@ -50,9 +50,9 @@ From this parameter file, the transaction graph generator generates a directed g
 - `count` Number of transaction sets
 - `type` Fraud pattern name (`fan_in`, `fan_out` or `cycle`)
 - `schedule_id` Transaction scheduling ID
-  - 0: All accounts send money in order with the same interval
-  - 1: All accounts send money in order with random intervals
-  - 2: All accounts send money randomly
+  - 0: All accounts make transactions in order with the same interval
+  - 1: All accounts make transactions in order with random intervals
+  - 2: All accounts make transactions randomly
 - `accounts`: Number of involved accounts
 - `individual_amount` Minimum individual amount
 - `aggregated_amount` Minimum aggregated amount
@@ -68,17 +68,17 @@ From this parameter file, the transaction graph generator generates a directed g
 
 
 ## Transaction Type List (transactionType.csv)
-This CSV file has two columns with header names: `Type`(transaction type name) and `Frequency`(frequency)
-We currently support 4 types, WIRE, CREDIT, DEPOSIT, and ACH. but since we don't have real data, we only generate a transaction of the WIRE type. Since we don't want to confuse users of this AMLSim, we simply put "TRANSFER" as a default type of transactions. "TRANSFER" is just a symbol name indicating that someone sends money to someone else. 
+This CSV file has two columns with header names: `Type`(transaction type name) and `Frequency`(relative frequency)
+We currently support 4 types, WIRE, CREDIT, DEPOSIT, ACH and TRANSFER. but since we don't have real data, we only generate a transaction of the WIRE type. Since we don't want to confuse users of this AMLSim, we simply put "TRANSFER" as a default type of transactions. "TRANSFER" is just a symbol name indicating that someone sends money to someone else. 
 
 Here is an example of transactionType.csv.
 ```
 Type, Frequency
 WIRE,5
 CREDIT,10
-DEPOSIT,15
+DEPOSIT,10
 ```
-In this case, the `WIRE` transaction will appear with the probability of **10%** (5 / (5+10+15+20) = 0.1).
+In this case, the `WIRE` transaction will appear with the probability of **20%** (5 / (5+10+10) = 0.2).
 
 
 
