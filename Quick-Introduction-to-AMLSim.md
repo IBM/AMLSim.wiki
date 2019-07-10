@@ -41,6 +41,14 @@ Property file
 Put all jar files of the following libraries to `jars` directory.
 - [MASON](https://cs.gmu.edu/~eclab/projects/mason/) version 18
 - [Commons-Math](http://commons.apache.org/proper/commons-math/download_math.cgi) version 3.6.1
+- [DSI Utilities](http://dsiutils.di.unimi.it/) version 2.5.4
+- [fastutil](http://fastutil.di.unimi.it/) version 8.2.3
+- [Sux for Java](http://sux.di.unimi.it/) version 4.2.0
+- [JSAP](http://www.martiansoftware.com/jsap/) version 2.1
+- [JSON-java](https://jar-download.com/artifacts/org.json/json/20180813) version 20180813
+- [MySQL Connector for Java](https://dev.mysql.com/downloads/connector/j/5.1.html) version 5.1
+- [SLF4J](https://www.slf4j.org/download.html) version 1.7.25
+- [WebGraph](http://webgraph.di.unimi.it/) version 3.6.1
 - [PaySim](https://github.com/EdgarLopezPhD/PaySim) Please generate `paysim.jar` with the following commands
 ```
 git clone https://github.com/EdgarLopezPhD/PaySim.git
