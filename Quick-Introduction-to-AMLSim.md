@@ -8,7 +8,7 @@ Here is a quick introduction on how you can run a series of processes in AMLSim.
 
 ### Launch the Python script
 ```bash
-python scripts/transaction_graph_generator.py [PropFile] [DegreeFile] [TransactionTypeFile]
+python scripts/transaction_graph_generator.py conf.json
 ```
 - PropFile: Configuration file path (`prop.ini`) of the transaction graph generator
 - DegreeFile: Degree distribution parameter file
@@ -21,24 +21,26 @@ python scripts/transaction_relationship_generator.py prop.ini paramFiles/deg1K.c
 
 
 ### Input files
-See CSV files under `paramFiles` directory
+Please find the following files under `paramFiles` directory
 - accounts.csv
   - Account parameter file
-- aletPatterns.csv
+- alertPatterns.csv
   - Alert (fraud) transaction pattern parameter file
 - degree.csv
   - Degree distribution parameter file
 - transactionType.csv
   - Transaction distribution parameter file
+- schema.json
+  - Schema definition file for output CSV files
 
-Property file
-- prop.ini
+Configuration file
+- conf.json
 
 
 ## Transaction Simulator (Java)
 
 ### Dependencies
-Put all jar files of the following libraries to `jars` directory.
+Put all jar files of the following libraries to `jars` directory except `paysim.jar`.
 - [MASON](https://cs.gmu.edu/~eclab/projects/mason/) version 18
 - [Commons-Math](http://commons.apache.org/proper/commons-math/download_math.cgi) version 3.6.1
 - [DSI Utilities](http://dsiutils.di.unimi.it/) version 2.5.4
@@ -49,71 +51,43 @@ Put all jar files of the following libraries to `jars` directory.
 - [MySQL Connector for Java](https://dev.mysql.com/downloads/connector/j/5.1.html) version 5.1
 - [SLF4J](https://www.slf4j.org/download.html) version 1.7.25
 - [WebGraph](http://webgraph.di.unimi.it/) version 3.6.1
-- [PaySim](https://github.com/EdgarLopezPhD/PaySim) Please generate `paysim.jar` with the following commands
-```
-git clone https://github.com/EdgarLopezPhD/PaySim.git
-cd PaySim
-git checkout 62a29b77c28bd03e717a67c8ab975c671ba0080d
-mkdir bin jars
-cp /path/to/commons-math-3-3.6.1*.jar /path/to/mason.18.jar jars/
-javac -d bin -cp "jars/*" src/paysim/*.java
-cd bin
-jar cf paysim.jar paysim
-```
-
-
-### Input data files
-All output files of the Python script
-- accounts.csv
-- transactions.csv
-- alertPatterns.csv
-
-Java property file
-- amlsim.properties
-
+- [PaySim](https://github.com/EdgarLopezPhD/PaySim) Please use `paysim.jar` in `jars` directory.
 
 ### Build and launch AMLSim
 
 Commands
 ```bash
 sh scripts/build_AMLSim.sh
-sh scripts/run_AMLSim.sh [SimulationName] [Steps]
+sh scripts/run_AMLSim.sh conf.json
 ```
 - SimulationName: Simulation name
 - Steps: Number of steps per simulation
 
 Example:
 ```bash
-sh scripts/run_AMLSim.sh sample 150
+sh scripts/run_AMLSim.sh conf.json
 ```
 
 
 ### Example: generate transaction CSV files from small sample parameter files
 ```bash
 cd /path/to/AMLSim
-python scripts/transaction_relationship_generator.py prop.ini paramFiles/1K/degree.csv paramFiles/transactionType.csv
-sh scripts/run_AMLSim.sh sample 150
+python3 scripts/transaction_relationship_generator.py conf.json
+sh scripts/run_AMLSim.sh conf.json
 ```
 
 
 ## Visualize a transaction subgraph of the specified alert
 ```bash
-python scripts/visualize/plot_transaction_graph.py [TransactionLog] [AlertID]
+python3 scripts/visualize/plot_transaction_graph.py [TransactionLog] [AlertID]
 ```
 - TransactionLog: Log CSV file path from AMLSim (e.g. `outputs/sample/sample_log.csv`)
-- AlertID: An alert ID to be visualized
+- AlertID: An alert ID to be visualized as a transaction network
 
 
-## Convert Transaction Log into GPML Input Files
+## Convert Transaction Log into input files of GPML
 ```bash
-python scripts/convert_logs.py [ConfFile] [TransactionLog]
-```
-- ConfFile: Configuration ini file for the data conversion (`convert.ini`)
-- TransactionLog: Transaction log CSV file under `outputs/(name)/` (e.g. `outputs/sample/sample_log.csv`)
-
-Example: 
-```bash
-python scripts/convert_logs.py convert.ini outputs/sample/sample_log.csv
+python3 scripts/convert_logs.py conf.json
 ```
 
 
