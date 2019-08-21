@@ -10,7 +10,7 @@ Welcome to the AMLSim wiki!
 - [[Data Schema for Input Parameters and Generated Data Set]]: Input parameter files and output data files
 
 ## Information for End Users 
-- [[Running AMLSim]]: Commands to run AMLSim workflow
+- [[Quick Introduction to AMLSim]]: Commands to run AMLSim workflow
 - [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
 - [Transaction Simulator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Simulator)
 - [Transaction Log Converter](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Log-Converter)

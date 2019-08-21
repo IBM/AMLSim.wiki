@@ -3,8 +3,13 @@ Here is a quick introduction on how you can run a series of processes in AMLSim.
 
 ## Transaction Network Generator (Python)
 
-### Package requirements
-- NetworkX 1.10 (2.0 or later will not work)
+### Python package requirements
+- Python 3.7 (You can install the following packages with `pip3 install -r requirements.txt`)
+  - NumPy
+  - networkx 1.11 (2.x is not supported because of performance issues)
+  - matplotlib
+  - powerlaw
+  - python-dateutil
 
 ### Launch the Python script
 ```bash

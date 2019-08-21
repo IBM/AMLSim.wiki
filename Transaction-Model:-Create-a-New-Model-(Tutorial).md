@@ -5,7 +5,7 @@ First, you need to add a function to `transaction_graph_generator.py` to registe
 
 ## 1.1. Add process codes to generate alert transactions
 Add process codes to `add_alert_pattern` function.
-For example, the `fan-in` pattern is defined as follows:
+For example, the `fan_in` pattern is defined as follows:
 ```python
 if pattern_type == "fan_in":  # fan_in pattern (multiple accounts --> single (subject) account)
       src_list = [n for n in members if n != subject]

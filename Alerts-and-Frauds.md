@@ -14,7 +14,7 @@ count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_
 
 The first row is the header (column names). Here is the column name list.
 - `count`: Number of alerts to be generated.
-- `type`: Transaction type. Currently, it accepts `fan-in`, `fan-out` or `cycle`.
+- `type`: Transaction type. Currently, it accepts `fan_in`, `fan_out` or `cycle`.
 - `schedule_id`: Transaction scheduling model ID. It accepts 0(ordered and fixed interval), 1(ordered and random interval), or 2(unordered).
 - `accounts`: Number of accounts involved.
 - `individual_amount`: The minimum amount of each transaction.
@@ -29,7 +29,7 @@ The first row is the header (column names). Here is the column name list.
 - `bene_business` (currently unused): Whether the destinations of transactions are engaged in a suspicious business
 - `is_fraud`: Whether this alert is a fraud or not (false alert)
 
-The second line describes 20 false alerts (fan-in).
+The second line describes 20 false alerts (fan_in).
 
 The third line describes 20 fraud transactions forming triangles.
 
