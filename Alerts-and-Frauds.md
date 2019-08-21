@@ -5,17 +5,12 @@ An alert with fraudulent transactions and accounts is called "fraud". Some alert
 
 
 # Alert Parameter File
-Alerts (or frauds) can be defined by editing alert parameter file (alertPatterns.csv) like this:
-```
-count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,is_fraud
-20,fan-in,2,5,10,100,5,20,50,0.5,True,True,True,True,False
-20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,True
-```
+Alerts (or frauds) are defined at an alert parameter file (alertPatterns.csv) like this:
 
-The first row is the header (column names). Here is the column name list.
+The first row must be the header (column names). Here is the column name list.
 - `count`: Number of alerts to be generated.
 - `type`: Transaction type. Currently, it accepts `fan_in`, `fan_out` or `cycle`.
-- `schedule_id`: Transaction scheduling model ID. It accepts 0(ordered and fixed interval), 1(ordered and random interval), or 2(unordered).
+- `schedule_id`: Transaction scheduling model ID. It accepts 0(ordered and fixed interval), 1(ordered and random interval), or 2(unordered and random interval).
 - `accounts`: Number of accounts involved.
 - `individual_amount`: The minimum amount of each transaction.
 - `aggregated_amount`: The minimum total amount of all transactions.
@@ -27,11 +22,17 @@ The first row is the header (column names). Here is the column name list.
 - `bene_country` (currently unused): Whether the destinations (receivers) of transactions are in suspicious countries
 - `orig_business` (currently unused): Whether the origins of transactions are engaged in a suspicious business
 - `bene_business` (currently unused): Whether the destinations of transactions are engaged in a suspicious business
-- `is_fraud`: Whether this alert is a fraud or not (false alert)
+- `is_fraud`: Whether this alert is an actual fraud or not (false alert)
 
-The second line describes 20 false alerts (fan_in).
+Here is an example of 
+```
+count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,is_fraud
+20,fan-in,2,5,10,100,5,20,50,0.5,True,True,True,True,False
+20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,True
+```
+The second line describes 20 false alerts (fan-in). Each transaction set has five accounts (four senders and one receiver).
 
-The third line describes 20 fraud transactions forming triangles.
 
+The third line describes 20 fraud transactions forming triangles. Each transaction set has three accounts including one fraud main account.
 
 

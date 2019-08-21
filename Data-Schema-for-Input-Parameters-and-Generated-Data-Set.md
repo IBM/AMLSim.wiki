@@ -83,6 +83,16 @@ In this case, the `WIRE` transaction will appear with the probability of **20%**
 
 
 # Output Files
+The result data is generated as several CSV files.
+- Account list (accounts.csv)
+- Transaction list (transactions.csv)
+- Alert account list
+- Alert transaction list
+
+
+## Output data schema definition
+The data schema (columns and data types) can be defined by editing the data schema definition file (schema.json) under parameter file directory (paramFiles).
+
 
 ## Accounts (accounts.csv)
 
