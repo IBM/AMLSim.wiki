@@ -3,11 +3,17 @@ Transaction network generator is a Python script to generate a network topology 
 # Requirements
 - Python package
   - NetworkX 1.11 (2.x will not work)
+  - NumPy
 
 
 # Input files
+The transaction network generator script uses four parameter CSV files.
+- Account list
+- Alert list
+- Degree sequence of transaction network
+- Transaction type and frequency
 
-Please see the "input" section in the configuration file `conf.json`.
+Here is an example of the "input" section in the configuration file `conf.json`.
 
 ```json5
 {
@@ -25,14 +31,14 @@ Please see the "input" section in the configuration file `conf.json`.
 }
 ```
 
-## Parameter files
-Please find the following CSV files under `paramFiles` directory.
-The description of the data schema is [here](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#input-parameter-files). 
+In this case, all parameter files should be located at `paramFiles/1K`, and these file names are shown below.
 
 - `accounts.csv`: Account parameter file
 - `alertPatterns.csv`: Alert (fraud) transaction pattern parameter file
 - `degree.csv`: Degree distribution parameter file
 - `transactionType.csv`: Transaction distribution parameter file
+
+The description of each file content is [here](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#input-parameter-files). 
 
 
 # How to run
@@ -42,4 +48,17 @@ python3 scripts/transaction_graph_generator.py conf.json
 ```
 
 The argument of this script is the configuration file path.
+It outputs all result files such as account list CSV to temporal directory. The temporal directory and file names are defined at the "temporal" section in the configuration file.
+```json5
+{
+//...
+  "temporal": {
+    "directory": "tmp",
+    "transactions": "transactions.csv",
+    "accounts": "accounts.csv",
+    "alert_members": "alert_members.csv"
+  },
+//...
+}
+```
 
