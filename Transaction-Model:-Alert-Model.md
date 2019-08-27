@@ -23,34 +23,32 @@ All alert model classes must have these following methods:
   - sequential with the fixed interval
   - random
 
-## 1. Fan-out (single sender and multiple receivers)
+## 1. Fan-out (single sender and multiple receiver accounts)
   A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
 
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanout.png" width="320px" alt="Fan-out">
 
-<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856060819_image.png" width="320px">
 
-
-## 2. Fan-in (multiple senders and single receiver)
+## 2. Fan-in (multiple sender and single receiver accounts)
   Suspicious accounts send a large or rounded amount of money to the subject account.
 
-<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856097620_image.png" width="320px">
-
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanin.png" width="320px" alt="Fan-in">
 
 ## 3. Cycle
 
  The group accounts send the same (or near) amount of money in sequence. Cycle fraud transactions start with the subject account.
 
-<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856154751_image.png" width="320px">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/cycle.png" width="320px" alt="Cycle">
 
 
-## 4. Bipartite
- Multiple accounts send money to other multiple accounts. The sender accounts may have unobvious relationships.
+## 4. Bipartite (Not yet supported)
+ Multiple accounts send money to other multiple accounts. The sender accounts usually have unobvious relationships.
 
-<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856187156_image.png" width="320px">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/bipartite.png" width="320px" alt="Bipartite">
 
 
-## 5. Stacked Bipartite
+## 5. Stacked Bipartite (Not yet supported)
  Sequential bipartite patterns.
 
-<img src="https://d2mxuefqeaa7sj.cloudfront.net/s_37CC3DD7D0454D6C437995325A6C58BABA15AC7EC584E3160003631DE7DD375E_1546856218795_image.png" width="320px">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/stacked.png" width="320px" alt="Stacked bipartite">
 

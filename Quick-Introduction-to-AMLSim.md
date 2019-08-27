@@ -1,5 +1,15 @@
 Here is a quick introduction on how you can run a series of processes in AMLSim. To understand each process in more details, you can check out pages for all the relevant components including transaction network generator, 
 
+---
+Here is a minimum example to generate transaction CSV files from sample parameter files.
+```bash
+cd /path/to/AMLSim  # Go to the AMLSim working directory
+python3 scripts/transaction_relationship_generator.py conf.json  # Transaction network generator
+sh scripts/run_AMLSim.sh conf.json    # Transaction simulator
+python3 scripts/convert_logs.py conf.json  # Transaction log converter
+```
+
+---
 
 ## Transaction Network Generator (Python)
 
@@ -14,14 +24,6 @@ Here is a quick introduction on how you can run a series of processes in AMLSim.
 ### Launch the Python script
 ```bash
 python scripts/transaction_graph_generator.py conf.json
-```
-- PropFile: Configuration file path (`prop.ini`) of the transaction graph generator
-- DegreeFile: Degree distribution parameter file
-- TransactionTypeFile: Transaction type parameter file
-
-Example:
-```bash
-python scripts/transaction_relationship_generator.py prop.ini paramFiles/deg1K.csv paramFiles/tx_type.csv
 ```
 
 
@@ -38,49 +40,52 @@ Please find the following files under `paramFiles` directory
 - schema.json
   - Schema definition file for output CSV files
 
-Configuration file
+Configuration file (These above directory and file names are defined at the `input` section in this JSON file)
 - conf.json
 
 
 ## Transaction Simulator (Java)
 
 ### Dependencies
-Put all jar files of the following libraries to `jars` directory except `paysim.jar`.
+Copy all jar files of the following libraries to just under `jars` directory except `paysim.jar`.
 - [MASON](https://cs.gmu.edu/~eclab/projects/mason/) version 18
+  - Download "mason18.zip" from the homepage and extract the jar file.
+- [PaySim](https://github.com/EdgarLopezPhD/PaySim)
+  - Please use `paysim.jar` under `jars` directory which already exists.
 - [Commons-Math](http://commons.apache.org/proper/commons-math/download_math.cgi) version 3.6.1
-- [DSI Utilities](http://dsiutils.di.unimi.it/) version 2.5.4
-- [fastutil](http://fastutil.di.unimi.it/) version 8.2.3
-- [Sux for Java](http://sux.di.unimi.it/) version 4.2.0
-- [JSAP](http://www.martiansoftware.com/jsap/) version 2.1
-- [JSON-java](https://jar-download.com/artifacts/org.json/json/20180813) version 20180813
-- [MySQL Connector for Java](https://dev.mysql.com/downloads/connector/j/5.1.html) version 5.1
-- [SLF4J](https://www.slf4j.org/download.html) version 1.7.25
+  - Download "commons-math3-3.6.1-bin.tar.gz" and extract the following jar files.
+    - commons-math3-3.6.1.jar
+    - commons-math3-3.6.1-tests.jar
+    - commons-math3-3.6.1-tools.jar
+- [JSON in Java](https://jar-download.com/artifacts/org.json/json/20180813) version 20180813
+  - The latest jar file is available from [here](https://github.com/stleary/JSON-java)
 - [WebGraph](http://webgraph.di.unimi.it/) version 3.6.1
-- [PaySim](https://github.com/EdgarLopezPhD/PaySim) Please use `paysim.jar` in `jars` directory.
+  - Please download "binary tarball" from the homepage and extract the jar file.
+  - It is convenient to download "dependencies tarball" for the following dependencies. 
+    - [DSI Utilities](http://dsiutils.di.unimi.it/) version 2.5.4
+    - [fastutil](http://fastutil.di.unimi.it/) version 8.2.3
+    - [Sux for Java](http://sux.di.unimi.it/) version 4.2.0
+    - [JSAP](http://www.martiansoftware.com/jsap/) version 2.1
+    - [SLF4J](https://www.slf4j.org/download.html) version 1.7.25
+- [MySQL Connector for Java](https://dev.mysql.com/downloads/connector/j/5.1.html) version 5.1
+
 
 ### Build and launch AMLSim
 
-Commands
+Please run the first script to compile Java files if you did not yet.
 ```bash
-sh scripts/build_AMLSim.sh
-sh scripts/run_AMLSim.sh conf.json
-```
-- SimulationName: Simulation name
-- Steps: Number of steps per simulation
-
-Example:
-```bash
-sh scripts/run_AMLSim.sh conf.json
+sh scripts/build_AMLSim.sh  # Compile AMLSim Java files
+sh scripts/run_AMLSim.sh conf.json  # Launch an AMLSim Java application
 ```
 
 
-### Example: generate transaction CSV files from small sample parameter files
+## Transaction log converter
+It converts generated transaction files into input files of GPML. 
 ```bash
-cd /path/to/AMLSim
-python3 scripts/transaction_relationship_generator.py conf.json
-sh scripts/run_AMLSim.sh conf.json
+python3 scripts/convert_logs.py conf.json
 ```
 
+---
 
 ## Visualize a transaction subgraph of the specified alert
 ```bash
@@ -88,12 +93,6 @@ python3 scripts/visualize/plot_transaction_graph.py [TransactionLog] [AlertID]
 ```
 - TransactionLog: Log CSV file path from AMLSim (e.g. `outputs/sample/sample_log.csv`)
 - AlertID: An alert ID to be visualized as a transaction network
-
-
-## Convert Transaction Log into input files of GPML
-```bash
-python3 scripts/convert_logs.py conf.json
-```
 
 
 ## Load transaction graph edge list and case account file list to JanusGraph
@@ -119,6 +118,7 @@ python3 scripts/convert_logs.py conf.json
 
 
 ## Remove all log and image files from `outputs` directory
+With running the below script, all files in the `output` directory except `README.md` files will be deleted.
 ```bash
 sh scripts/clean_logs.sh
 ```

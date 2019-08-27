@@ -24,15 +24,20 @@ The first row must be the header (column names). Here is the column name list.
 - `bene_business` (currently unused): Whether the destinations of transactions are engaged in a suspicious business
 - `is_fraud`: Whether this alert is an actual fraud or not (false alert)
 
-Here is an example of 
+Here is an example of the alert parameter CSV file.
 ```
 count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,is_fraud
 20,fan-in,2,5,10,100,5,20,50,0.5,True,True,True,True,False
 20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,True
 ```
-The second line describes 20 false alerts (fan-in). Each transaction set has five accounts (four senders and one receiver).
+The second row describes 20 false alerts (fan-in) with following features.
+- Five accounts are involved in each alert transaction set (four senders and one subject receiver).
+- The number of transactions (`transaction_count`) is five.
+- Each transaction amount (`individual_amount`) and the total transaction amount (`aggregated_amount`) are at least 10 and 100 respectively.
+- All transactions in each alert finish in 30 days (`period`) and the scheduling policy (`schedule_id`) is random (2)
+- All alerts are false alert (`is_fraud` = False) and each subject account is not flagged as the fraud account in the alert.
+- Properties `amount_difference` and `amount_rounded` are not yet supported and have no effect. 
 
-
-The third line describes 20 fraud transactions forming triangles. Each transaction set has three accounts including one fraud main account.
-
-
+The third row describes 20 fraud transactions forming triangles (cycles with three account vertices).
+- Each alert transaction set has three accounts including one fraud account.
+- All alerts are fraud (`is_fraud` = True) and each subject account is flagged as the fraud account.
