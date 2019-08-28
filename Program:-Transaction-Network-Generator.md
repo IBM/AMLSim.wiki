@@ -31,14 +31,14 @@ Here is an example of the "input" section in the configuration file `conf.json`.
 }
 ```
 
-In this case, all parameter files should be located at `paramFiles/1K`, and these file names are shown below.
-
+In this case, all following parameter files should be located at `paramFiles/1K`.
 - `accounts.csv`: Account parameter file
 - `alertPatterns.csv`: Alert (fraud) transaction pattern parameter file
 - `degree.csv`: Degree distribution parameter file
 - `transactionType.csv`: Transaction distribution parameter file
+- `schema.json`: Schema definition file (JSON format)
 
-The description of each file content is [here](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#input-parameter-files). 
+The descriptions of these file contents are [here](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#input-parameter-files). 
 
 
 # How to run
@@ -61,4 +61,4 @@ It outputs all result files such as account list CSV to temporal directory. The 
 //...
 }
 ```
-
+In this example, it outputs the temporal transaction file at `tmp/transactions.csv`. 
