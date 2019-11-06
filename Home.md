@@ -6,7 +6,7 @@ Welcome to the AMLSim wiki!
 ## Introduction - Directory Structure and Data Schema 
 - [[Overview]]: The background, goal, and architecture of AMLSim
 - [[Directory Structure]]: Directory and file locations and descriptions
-- [[Alerts and Frauds]]: The definitions of alerts and frauds
+- [[Alerts and SARs]]: The definitions of alerts and SARs
 - [[Data Schema for Input Parameters and Generated Data Set]]: Input parameter files and output data files
 
 ## Information for End Users 
@@ -19,7 +19,7 @@ Welcome to the AMLSim wiki!
 
 ## Information for Simulation Developers 
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)
-- [Alert (Fraud) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
+- [Alert (SAR) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
 - [Cash Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Cash-Model)
 - [Tutorial: Crete New Alert Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Create-a-New-Model-(Tutorial))
 

@@ -32,7 +32,7 @@ Please find the following files under `paramFiles` directory
 - accounts.csv
   - Account parameter file
 - alertPatterns.csv
-  - Alert (fraud) transaction pattern parameter file
+  - Alert (SAR) typology (transaction pattern) parameter file
 - degree.csv
   - Degree distribution parameter file
 - transactionType.csv

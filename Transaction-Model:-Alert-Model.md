@@ -1,8 +1,8 @@
-This page describes alert (fraud) transaction models. See [this page](https://github.com/IBM/AMLSim/wiki/Alerts-and-Frauds) for the definition of "alert" and "fraud".
+This page describes alert (SAR) transaction models. See [this page](https://github.com/IBM/AMLSim/wiki/Alerts-and-SARs) for the definition of "alert" and "SAR".
 
 ## Implementation
-The Java implementation of fraud transaction models is in the `src/amlsim/model/fraud/` directory (amlsim.model.fraud package).
-- `FraudTransactionModel.java`: The base class of fraud transaction models
+The Java implementation of all SAR transaction typologies (models) is in the `src/amlsim/model/fraud/` directory (amlsim.model.fraud package).
+- `FraudTransactionModel.java`: The base class of SAR transaction typologies
 - `FanInTransactionModel.java`: fan-in
 - `FanOutTransactionModel.java`: fan-out
 - `CycleTransactionModel.java`: cycle
@@ -24,19 +24,19 @@ All alert model classes must have these following methods:
   - random
 
 ## 1. Fan-out (single sender and multiple receiver accounts)
-  A suspicious subject account (the main account of the fraud transactions) sends (large or rounded amount of) money to other multiple accounts.
+  A suspicious account (the main account of the SAR transactions) sends (large or rounded amount of) money to other multiple accounts.
 
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanout.png" width="320px" alt="Fan-out">
 
 
 ## 2. Fan-in (multiple sender and single receiver accounts)
-  Suspicious accounts send a large or rounded amount of money to the subject account.
+  Suspicious accounts send a large or rounded amount of money to the main account.
 
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanin.png" width="320px" alt="Fan-in">
 
 ## 3. Cycle
 
- The group accounts send the same (or near) amount of money in sequence. Cycle fraud transactions start with the subject account.
+ The group accounts send the same (or near) amount of money in sequence. Cycle transactions start with the specified main account.
 
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/cycle.png" width="320px" alt="Cycle">
 

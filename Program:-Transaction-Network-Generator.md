@@ -33,7 +33,7 @@ Here is an example of the "input" section in the configuration file `conf.json`.
 
 In this case, all following parameter files should be located at `paramFiles/1K`.
 - `accounts.csv`: Account parameter file
-- `alertPatterns.csv`: Alert (fraud) transaction pattern parameter file
+- `alertPatterns.csv`: Alert (SAR) transaction pattern parameter file
 - `degree.csv`: Degree distribution parameter file
 - `transactionType.csv`: Transaction distribution parameter file
 - `schema.json`: Schema definition file (JSON format)

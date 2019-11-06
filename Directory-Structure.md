@@ -45,15 +45,14 @@ Please download external jar files from the following sites (See also `jars/READ
        - `CashModel.java` Base class of cash transaction models
        - `CashInModel.java` Cash-in (deposit) model
        - `CashOutModel.java` Cash-out (withdrawal) model
-     - `fraud/` Alert (fraud) transaction models
-       - `BipartiteTransactionModel.java` 
+     - `fraud/` Alert (SAR) transaction models
      - `normal/` Normal transaction models
   - `obsolete/` Place for obsolete (deprecated) classes  
   - `stat/` Java classes to compute statistical features of the transaction graph
     - `Diameter.java` Compute diameter and average distance of the transaction graph
   - `Account.java` Account (agent) class
-  - `Alert.java` Alert (fraud) class
+  - `Alert.java` Alert (SAR) typology class
   - `AMLSim.java` AMLSim main class
   - `Branch.java` Branch of bank class
-  - `FraudAccount.java` Fraud account class
+  - `FraudAccount.java` SAR account class
   - `TransactionRepository.java` Transaction repository

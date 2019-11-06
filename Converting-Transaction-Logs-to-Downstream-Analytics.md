@@ -3,7 +3,7 @@ Transaction log converter is a Python script to convert a raw log file from the 
 
 # Requirements
 - Python package
-  - NetworkX 1.10 (2.0 or later will not work)
+  - NetworkX 1.11 (2.0 or later will not work)
 
 
 # How to run
