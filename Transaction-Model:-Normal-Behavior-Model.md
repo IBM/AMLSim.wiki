@@ -1,7 +1,23 @@
 
-Here is a description for Normal Agent (Account) Behavior Model.  Suspicious behavior model is described here. 
+Here is a description of normal account transaction behavior models.
+Suspicious behavior models (AML typologies) are described [here](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Mode). 
+
+## Implementations
+The Java implementation of all normal transaction typologies (models) is in the `src/amlsim/model/normal/` directory (amlsim.model.normal package)
+except the Java file (`src/amlsim/model/AbstractTransactionModel.java`) of base class (`AbstractTransactionModel`).
+- `AbstractTransactionModel.java`: The base class of all transaction models (including AML typology classes)
+- `SingleTransactionModel.java`: single transaction (single account sends money to another account)
+- `FanOutTransactionModel.java`: fan-out (single account distributes money to several accounts)
+- `FanInTransactionModel.java`: fan-in (single account receives money from several accounts)
+- `MutualTransactionModel.java`: bipartite (some accounts sends money to other accounts)
+- `ForwardTransactionModel.java`: stacked bipartite
+- `PeriodicalTransactionModel.java`: periodical transactions (single account repeatedly sends money to another account periodically)
+
 
 ## 1. Single Transaction
+
+Implementation: `SingleTransactionModel.java`
+
 - An account sends a transaction to another account in his/her neighborhood that is currently selected in a random way. 
   - Example: Purchase of living goods, regular rent payments, other expensive expenses such as cars
   - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B"). 
@@ -9,13 +25,17 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 <img src="https://user-images.githubusercontent.com/7017528/51157051-86277b80-18c1-11e9-930a-e2f763f446f9.png" width="320px">
 
-**TODO:** We need to answer the following questions and update this model 
+
+**TODO: We will update this model to answer the following questions.**
 - In the case of individual persons, people buy living goods every day with a debit card or credit card, send a living cost to their family with WIRE transaction on a monthly basis. There should be recurring behaviors. 
 - In the case of business accounts, the amount should be larger than individual accounts. In the case of car dealers, they buy used cars and re-sell them. In that case, their transaction amount is larger and might be fluctuated based on their business situations. 
 - In summary, each transaction amount and transaction frequency vary depending on whether it is individual or business.
 
 
 ## 2. Fan-out
+
+Implementation: `FanOutTransactionModel.java`
+
 - A trusted account sends transactions to other accounts in his/her neighborhoods. The order of the beneficiary accounts is currently determined in a random way.
   - Example: Company --> Employees (salary)
   - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B").
@@ -25,6 +45,9 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 
 ## 3. Fan-in
+
+Implementation: `FanInTransactionModel.java`
+
 - A trusted account receives money from other accounts. The order of the originator accounts is currently determined in a random way.
   - Example 1: Citizen --> Government (taxes or public utility charges)
   - Example 2: Supporter --> Organization (donations)
@@ -33,6 +56,9 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 
 ## 4. Mutual
+
+Implementation: `MutualTransactionModel.java`
+
 - Two accounts send transactions to each other. It is near to a cycle transaction (one of alert transaction types), but each transaction does not fit the AML rules.
   - Transaction dates may have a significant difference (e.g. one month).
   - Example: Loan or debt.
@@ -41,6 +67,9 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 
 ## 5. Forward
+
+Implementation: `ForwardTransactionModel.java`
+
 - When a (trusted) account receives money, it sends the same amount of money to another account immediately.
 
 <img src="https://user-images.githubusercontent.com/7017528/51157055-86c01200-18c1-11e9-943f-f7885c5f4085.png" width="320px">
@@ -48,6 +77,9 @@ Here is a description for Normal Agent (Account) Behavior Model.  Suspicious beh
 
 
 ## 6. Periodical
+
+Implementation: `PeriodicalTransactionModel.java`
+
 - Send (almost) the same amount of money to the same account periodically (e.g. one month).
   - Ex. Allowance or salary
   - The originator and beneficiary should have close relationships.

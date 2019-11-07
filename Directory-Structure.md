@@ -45,7 +45,16 @@ Please download external jar files from the following sites (See also `jars/READ
        - `CashModel.java` Base class of cash transaction models
        - `CashInModel.java` Cash-in (deposit) model
        - `CashOutModel.java` Cash-out (withdrawal) model
-     - `fraud/` Alert (SAR) transaction models
+     - `aml/` AML typology (alert transaction model)
+       - `AMLTypology.java`: The base class of SAR transaction typologies
+       - `FanOutTypology.java`: fan-out
+       - `FanInTypology.java`: fan-in
+       - `CycleTypology.java`: cycle
+       - `BipartiteTypology.java`: bipartite
+       - `StackTypology.java`: stacked bipartite
+       - `RandomTypology.java`: random transactions
+       - `ScatterGatherTypology.java`: scatter-gather (fan-out -> fan-in)
+       - `GatherScatterTypology.java`: gather-scatter (fan-in -> fan-out)
      - `normal/` Normal transaction models
   - `obsolete/` Place for obsolete (deprecated) classes  
   - `stat/` Java classes to compute statistical features of the transaction graph

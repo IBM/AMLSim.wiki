@@ -9,7 +9,7 @@ Welcome to the AMLSim wiki!
 - [[Alerts and SARs]]: The definitions of alerts and SARs
 - [[Data Schema for Input Parameters and Generated Data Set]]: Input parameter files and output data files
 
-## Information for End Users 
+## For End Users 
 - [[Quick Introduction to AMLSim]]: Commands to run AMLSim workflow
 - [Transaction Network Generator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Network-Generator)
 - [Transaction Simulator](https://github.com/IBM/AMLSim/wiki/Program:-Transaction-Simulator)
@@ -17,13 +17,13 @@ Welcome to the AMLSim wiki!
 - [Statistical Distribution Visualizer](https://github.com/IBM/AMLSim/wiki/Program:-Statistical-Distribution-Visualizer)
 - [(Optional) JanusGraph Loader](https://github.com/IBM/AMLSim/wiki/Program:-JanusGraph-Loader)
 
-## Information for Simulation Developers 
+## For Simulation Model Developers 
 - [Normal Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)
-- [Alert (SAR) Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
+- [AML Typologies (SAR Transaction Models)](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
 - [Cash Transaction Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Cash-Model)
 - [Tutorial: Crete New Alert Models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Create-a-New-Model-(Tutorial))
 
-## Download Sample Data Set
+## Sample Data Set
 - [Download Sample Data Set](https://github.com/IBM/AMLSim/wiki/Download-Example-Data-Set)
 
 ## Evaluation Results from Generated Transaction Graphs

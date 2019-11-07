@@ -36,9 +36,9 @@ The second row describes 20 false alerts (fan-in) with following features.
 - The number of transactions (`transaction_count`) is five.
 - Each transaction amount (`individual_amount`) and the total transaction amount (`aggregated_amount`) are at least 10 and 100 respectively.
 - All transactions in each alert finish in 30 days (`period`) and the scheduling policy (`schedule_id`) is random (2)
-- All alerts are false alert (`is_sar` = False) and each subject account is not flagged as the SAR account in the alert.
+- All alerts are **false alert** (`is_sar` = False) and each subject account is not flagged as the SAR account in the alert.
 - Properties `amount_difference` and `amount_rounded` are not yet supported and have no effect. 
 
 The third row describes 20 SAR transactions forming triangles (cycles with three account vertices).
 - Each alert transaction set has three accounts.
-- All alerts are SARs (`is_sar` = True) and all involved accounts are flagged as SAR.
+- All alerts are **SARs** (`is_sar` = True) and all involved accounts are also flagged as SAR.

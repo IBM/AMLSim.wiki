@@ -1,7 +1,7 @@
-How to create a new alert transaction model
+How to create a new AML typology (alert transaction model)
 
 # 1. Edit a Python script
-First, you need to add a function to `transaction_graph_generator.py` to register a new fraud model.
+First, you need to add a function to `transaction_graph_generator.py` to register a new AML typology.
 
 ## 1.1. Add process codes to generate alert transactions
 Add process codes to `add_alert_pattern` function.
@@ -27,5 +27,5 @@ if pattern_type == "fan_in":  # fan_in pattern (multiple accounts --> single (su
 ```
 
 # 2. Create a new Java class
-Next, create a Java class extends `amlsim.model.fraud.FraudTransactionModel`.
+Next, create a Java class extends `amlsim.model.aml.AMLTypology`.
 

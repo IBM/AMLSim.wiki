@@ -31,7 +31,7 @@ After running this script, the following six image files can be found at `output
 
 |Description|Output Image|
 | ---- | ---- |
-| `count.png` <br> Number of transactions for each step. The x-axis indicates the simulation step, and the y-axis indicates the number of transactions at the step (log-scale). The blue line is the normal transactions, and the red line is the fraud transactions. |![count](images/stat/10K/count.png)|
+| `count.png` <br> Number of transactions for each step. The x-axis indicates the simulation step, and the y-axis indicates the number of transactions at the step (log-scale). The blue line is the normal transactions, and the red line is the SAR transactions. |![count](images/stat/10K/count.png)|
 | `deg.png` <br> Account degree (number of transactions) distribution (log-log scale). The x-axis indicates the degree of accounts and the y-axis indicates the number of transactions. The value `alpha` is the parameter of scale-free distribution. | ![deg](images/stat/10K/deg.png) |
 | `wcc.png` <br> Weakly connected component (WCC) size distribution (log-log scale). The x-axis indicates the WCC size and the y-axis indicates the number of the WCCs. | ![wcc](images/stat/10K/wcc.png) |
 | `cc.png` <br> Clustering coefficient transition of the transaction graph. The x-axis indicates the simulation step, and the y-axis indicates the clustering coefficient at the step. | ![cc](images/stat/10K/cc.png) |
