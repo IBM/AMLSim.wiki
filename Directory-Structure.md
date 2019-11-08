@@ -18,23 +18,24 @@ File and Directory Structure
 
 ## External jar files in `jars` directory
 Please download external jar files from the following sites (See also `jars/README.md`).
+- [MASON](https://cs.gmu.edu/~eclab/projects/mason/)
+  - Download "mason18.zip" from the homepage and extract the jar file.
+- [PaySim](http://edgarlopez.net/simulation-tools/paysim/)
+  - Please use `paysim.jar` already exists under the `jars` directory.
+  The latest version of [the GitHub repository](https://github.com/EdgarLopezPhD/PaySim) is not compatible with our implementation.
 - [Commons-Math](http://commons.apache.org/proper/commons-math/download_math.cgi) 3.6.1
   - Download "commons-math3-3.6.1-bin.tar.gz" and extract the following jar files.
     - commons-math3-3.6.1.jar
     - commons-math3-3.6.1-tests.jar
     - commons-math3-3.6.1-tools.jar
-- dsiutils 2.5.4
-- fastutil-8.2.3
-- jsap 2.1
-- json
-- [MASON](https://cs.gmu.edu/~eclab/projects/mason/)
-  - Download "mason18.zip" from the homepage and extract the jar file.
+- [DSI Utilities](http://dsiutils.di.unimi.it/) 2.5.4
+- [fastutil](http://fastutil.di.unimi.it/) 8.2.3
+- [JSAP](http://www.martiansoftware.com/jsap/) 2.1
+- [JSON in Java](https://jar-download.com/artifacts/org.json/json/20180813) 20180813
 - mysql-connector 5.1.46
-- [PaySim](https://github.com/EdgarLopezPhD/PaySim)
-  - Please use `paysim.jar` already exists.
-- slf4j
-- sux4j
-- WebGraph 3.6.1
+- [SLF4J](https://www.slf4j.org/download.html) 1.7.25
+- [Sux for Java](http://sux.di.unimi.it/) 4.2.0
+- [WebGraph](http://webgraph.di.unimi.it/) 3.6.1
 
 
 

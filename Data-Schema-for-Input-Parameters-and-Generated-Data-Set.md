@@ -46,25 +46,25 @@ Count,In-degree,Out-degree
 ```
 From this parameter file, the transaction graph generator generates a directed graph with five vertices (accounts) and five edges. Two of five vertices has no outgoing edges and two of five vertices has no incoming edges (these two vertices might be same).
 
-## Alert Pattern List (alertPatterns.csv)
-- `count` Number of transaction sets
-- `type` Fraud pattern name (`fan_in`, `fan_out` or `cycle`)
-- `schedule_id` Transaction scheduling ID
+## AML Typology List (alertPatterns.csv)
+- `count` Number of typologies (transaction sets)
+- `type` Name of the transaction type (`fan_in`, `fan_out` or `cycle`...) as the AML typology
+- `schedule_id` Transaction scheduling ID of the typology
   - 0: All accounts make transactions in order with the same interval
   - 1: All accounts make transactions in order with random intervals
   - 2: All accounts make transactions randomly
 - `accounts`: Number of involved accounts
-- `individual_amount` Minimum individual amount
-- `aggregated_amount` Minimum aggregated amount
-- `transaction_count` Minimum transaction count
-- `amount_difference` Proportion of transaction difference
-- `period` Lookback period (days)
-- `amount_rounded` Proportion of transactions with rounded amounts
-- `orig_country` Whether the originator country is suspicious
-- `bene_country` Whether the beneficiary country is suspicious
-- `orig_business` Whether the originator business type is suspicious
-- `bene_business` Whether the beneficiary business type is suspicious
-- `is_fraud` Whether the alert is fraud (True) or false alert (False)
+- `individual_amount` Initial individual transaction amount
+- `aggregated_amount` Minimum aggregated (total) transaction amount
+- `transaction_count` Minimum number of transactions
+- `amount_difference` Proportion of the maximum difference of overall transaction amounts
+- `period` Period of overall transactions (number of days)
+- `amount_rounded` Proportion of the number of transactions with rounded amounts
+- `orig_country` Whether the country of the originator account is suspicious
+- `bene_country` Whether the country of the beneficiary account is suspicious
+- `orig_business` Whether the business type of the originator account is suspicious
+- `bene_business` Whether the business type of the beneficiary accuont is suspicious
+- `is_sar` Whether the alert is fraud (True) or false alert (False)
 
 
 ## Transaction Type List (transactionType.csv)
