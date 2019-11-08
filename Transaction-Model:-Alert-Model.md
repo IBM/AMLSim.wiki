@@ -31,7 +31,7 @@ All subclasses must have these following methods:
   
  A suspicious account (the main account of the SAR transactions) sends (large or rounded amount of) money to other multiple accounts.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanout.png" width="320px" alt="Fan-out">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/fanout.png" width="320px" alt="Fan-out">
 
 
 ## 2. Fan-in (multiple sender and single receiver accounts)
@@ -39,14 +39,14 @@ All subclasses must have these following methods:
 
  Suspicious accounts send a large or rounded amount of money to the main account.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/fanin.png" width="320px" alt="Fan-in">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/fanin.png" width="320px" alt="Fan-in">
 
 ## 3. Cycle
  Implementation: `CycleTypology.java`
 
  The group accounts send the same (or near) amount of money in sequence. Cycle transactions start with the specified main account.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/cycle.png" width="320px" alt="Cycle">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/cycle.png" width="320px" alt="Cycle">
 
 
 ## 4. Bipartite (currently under construction)
@@ -54,7 +54,7 @@ All subclasses must have these following methods:
   
  Multiple accounts send money to other multiple accounts. The sender accounts usually have unobvious relationships.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/bipartite.png" width="320px" alt="Bipartite">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/bipartite.png" width="320px" alt="Bipartite">
 
 
 ## 5. Stacked Bipartite (currently under construction)
@@ -62,20 +62,26 @@ All subclasses must have these following methods:
   
  Sequential bipartite patterns.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/alert/stacked.png" width="320px" alt="Stacked bipartite">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/stacked.png" width="320px" alt="Stacked bipartite">
 
 ## 6. Random (currently under construction)
  Implementation: `RandomTypology.java`
  
  Each account sends money to one of the neighboring members randomly.
 
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/random.png" width="320px" alt="Random">
+
 ## 7. Scatter-Gather (currently under construction)
  Implementation: `ScatterGatherTypology.java`
 
  The main account distributes money to several members, and then these accounts send most of the received money to single account.
 
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/scatter_gather.png" width="320px" alt="Scatter-Gather">
+
 ## 8. Gather-Scatter (currently under construction)
  Implementation: `GatherScatterTypology.java`
 
  Some of member accounts send money to the main account, and then the main account distributes most of the total received money to other members.
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/gather_scatter.png" width="320px" alt="Gather-Scatter">
 
