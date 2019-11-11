@@ -1,8 +1,8 @@
 
 # Definitions of "Alert" and "SAR" in AMLSim
 In AMLSim, an alert is a group of transactions and accounts. Transactions of an alert form a characteristic graph.
-An alert with reported fraudulent transactions and accounts is called "SAR" (Suspicious Activity Report).
-Some alerts are SARs and others are not (called "false alert").
+An alert with reported fraudulent transactions and accounts is called **"SAR"** (Suspicious Activity Report).
+Some alerts are SARs and others are not (called **"false alert"**).
 
 
 # Alert Parameter File
@@ -28,7 +28,7 @@ The first row must be the header (column names). Here is the column name list.
 Here is an example of the alert parameter CSV file.
 ```
 count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,is_sar
-20,fan-in,2,5,10,100,5,20,50,0.5,True,True,True,True,False
+20,fan_in,2,5,10,100,5,20,50,0.5,True,True,True,True,False
 20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,True
 ```
 The second row describes 20 false alerts (fan-in) with following features.

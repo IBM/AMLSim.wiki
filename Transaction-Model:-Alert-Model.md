@@ -60,9 +60,11 @@ All subclasses must have these following methods:
 ## 5. Stacked Bipartite (currently under construction)
  Implementation: `StackTypology.java`
   
- Sequential bipartite patterns.
+ Stacked (sequential) bipartite patterns. 
+ All transactions between the first originator accounts (*m1* and *m2*) and the intermediate accounts (*a1*, *a2* and *a3*) precede 
+ all transactions between the intermediate accounts and the last beneficiary accounts (*b1* and *b2*).
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/stacked.png" width="320px" alt="Stacked bipartite">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/stack_example.png" width="320px" alt="Stacked bipartite">
 
 ## 6. Random (currently under construction)
  Implementation: `RandomTypology.java`
@@ -76,12 +78,21 @@ All subclasses must have these following methods:
 
  The main account distributes money to several members, and then these accounts send most of the received money to single account.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/scatter_gather.png" width="320px" alt="Scatter-Gather">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/scatter_gather_example.png" width="320px" alt="Scatter-Gather">
+
+In this example, the main originator account *m* distributes a large sum of money to some intermediate accounts *a1, a2* and *a3* **(fan-out phase)**. 
+Then, these intermediate accounts send 90% of the received money to the beneficiary account *n* **(fan-in phase)**.
+Finally, each intermediate account holds $10,000 (10% of the received money) as the margin.
+
 
 ## 8. Gather-Scatter (currently under construction)
  Implementation: `GatherScatterTypology.java`
 
  Some of member accounts send money to the main account, and then the main account distributes most of the total received money to other members.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/gather_scatter.png" width="320px" alt="Gather-Scatter">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/gather_scatter_example.png" width="320px" alt="Gather-Scatter">
+
+In this example, some originator accounts *a1, a2* and *a3* send money to the main account **m** **(fan-in phase)**.
+The main account distributes 90% of the total received money to other beneficiary accounts *b1, b2* and *b3* **(fan-out phase)**.
+Finally, the main account holds $30,000 (10% of the total amount of received money) as the margin.
 
