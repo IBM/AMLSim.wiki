@@ -123,7 +123,7 @@ Note: **(optional)** columns will be added if the input account list file has th
 
 
 ### Example
-![accounts.csv](images/schema/output/accounts.png)
+![accounts.csv](images/schema/output/acct.png)
 
 
 ## Transactions (tx.csv) and Cash transactions (cash_tx.csv)
@@ -140,7 +140,7 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `ALERT_ID` Alert ID which this transaction is involved in (int, -1 if this transaction is not alerted)
 
 ### Example
-![transactions.csv](images/schema/output/transactions.png)
+![transactions.csv](images/schema/output/tx.png)
 
 
 ## Alert (alerts.csv)
@@ -155,5 +155,6 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `TIMESTAMP` Date when the transaction is done (int)
 
 ### Example
-![alerts.csv](images/schema/output/alerts.png)
+![alert_accounts.csv](images/schema/output/alert_acct.png)
+![alert_transactions.csv](images/schema/output/alert_tx.png)
 
