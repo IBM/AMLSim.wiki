@@ -92,7 +92,7 @@ Finally, each intermediate account holds $10,000 (10% of the received money) as 
 
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/gather_scatter_example.png" width="320px" alt="Gather-Scatter">
 
-In this example, some originator accounts *a1, a2* and *a3* send money to the main account **m** **(fan-in phase)**.
+In this example, some originator accounts *a1, a2* and *a3* send money to the main account *m* **(fan-in phase)**.
 The main account distributes 90% of the total received money to other beneficiary accounts *b1, b2* and *b3* **(fan-out phase)**.
 Finally, the main account holds $30,000 (10% of the total amount of received money) as the margin.
 

@@ -4,6 +4,9 @@ In AMLSim, an alert is a group of transactions and accounts. Transactions of an 
 An alert with reported fraudulent transactions and accounts is called **"SAR"** (Suspicious Activity Report).
 Some alerts are SARs and others are not (called **"false alert"**).
 
+All accounts involved in the SAR transactions are flagged SAR regardless of each of them is main account or not.
+Accounts involved in no alert transactions or only false alert transactions are flagged non-SAR. 
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/sar_account_flag.png" width="320px" alt="SAR-Accounts">
 
 # Alert Parameter File
 Alerts (or SARs) are defined at an alert parameter file (alertPatterns.csv) like this:
