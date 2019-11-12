@@ -1,4 +1,6 @@
-In order to generate your data set with AMLSim, you firstly prepare for the input parameter file to run the simulator. The specification for the input parameter file is as follows, and then the specification for generated data set as output is as follows. 
+In order to generate your data set with AMLSim, you firstly prepare for the input parameter file to run the simulator.
+The specification for the input parameter file is as follows,
+and then the specification for generated data set as output is as follows. 
 
 ---
 - [Input Files](#input-parameter-files)
@@ -32,6 +34,7 @@ In order to generate your data set with AMLSim, you firstly prepare for the inpu
   - 3: Mutual
   - 4: Forward
   - 5: Periodical
+- `bank_id` Bank ID which these accounts belong to (optional, 0 if absent)
 
 ## Degree Distribution List (degree.csv)
 This CSV file has three columns with header names: `Count`, `In-degree` and `Out-degree`.
@@ -44,7 +47,8 @@ Count,In-degree,Out-degree
 1,1,1
 2,2,2
 ```
-From this parameter file, the transaction graph generator generates a directed graph with five vertices (accounts) and five edges. Two of five vertices has no outgoing edges and two of five vertices has no incoming edges (these two vertices might be same).
+From this parameter file, the transaction graph generator generates a directed graph with five vertices (accounts) and five edges.
+Two of five vertices has no outgoing edges and two of five vertices has no incoming edges (these two vertices might be same).
 
 ## AML Typology List (alertPatterns.csv)
 - `count` Number of typologies (transaction sets)
@@ -69,7 +73,10 @@ From this parameter file, the transaction graph generator generates a directed g
 
 ## Transaction Type List (transactionType.csv)
 This CSV file has two columns with header names: `Type`(transaction type name) and `Frequency`(relative frequency)
-We currently support 4 types, WIRE, CREDIT, DEPOSIT, ACH and TRANSFER. but since we don't have real data, we only generate a transaction of the WIRE type. Since we don't want to confuse users of this AMLSim, we simply put "TRANSFER" as a default type of transactions. "TRANSFER" is just a symbol name indicating that someone sends money to someone else. 
+We currently support 4 types, WIRE, CREDIT, DEPOSIT, ACH and TRANSFER.
+But since we don't have real data, we only generate a transaction of the WIRE type.
+In order not to confuse users of this AMLSim, we simply put "TRANSFER" as a default type of transactions.
+"TRANSFER" is just a symbol name indicating that someone sends money to someone else. 
 
 Here is an example of transactionType.csv.
 ```
@@ -83,7 +90,7 @@ In this case, the `WIRE` transaction will appear with the probability of **20%**
 
 
 # Output Files
-The result data is generated as several CSV files.
+The result data is generated as some CSV files under the `output` directory.
 - Account list (accounts.csv)
 - Transaction list (transactions.csv)
 - Alert account list
@@ -91,7 +98,8 @@ The result data is generated as several CSV files.
 
 
 ## Output data schema definition
-The data schema (columns and data types) can be defined by editing the data schema definition file (schema.json) under parameter file directory (paramFiles).
+The data schema (columns and data types) can be defined
+by editing the data schema definition file (schema.json) under parameter file directory (paramFiles).
 
 
 ## Accounts (accounts.csv)
@@ -99,62 +107,78 @@ The data schema (columns and data types) can be defined by editing the data sche
 ### CSV Schema (Column Names)
 Note: **(optional)** columns will be added if the input account list file has the same column names.
 
-  - `ACCOUNT_ID` Account ID (int)
-  - `CUSTOMER_ID` Customer ID (string)
-  - `INIT_BALANCE` Initial balance (float)
-  - `START_DATE` Account opening date (int) (default is -1 since we don't use this value) 
-  - `END_DATE` Account closing date (int) (default is -1 since we don't use this value) 
-  - `COUNTRY` Country code (string)
-  - `ACCOUNT_TYPE` Account type (string)
-  - `IS_FRAUD` Whether this account is fraud (boolean)
-  - `TX_BEHAVIOR_ID` Transaction behavior model code (int) ([Normal Transaction Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)) ([Suspicious Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)) 
-  - `FIRST_NAME` **(optional)** first name of the customer (string)
-  - `LAST_NAME` **(optional)** last name of the customer (string)
-  - `STREET_ADDR` **(optional)** detailed address including street name (string)
-  - `CITY` **(optional)** city name (string)
-  - `STATE` **(optional)** state name (string)
-  - `ZIP` **(optional)** zip code (string)
-  - `GENDER` **(optional)** gender (string)
-  - `PHONE_NUMBER` **(optional)** phone number (string)
-  - `BIRTH_DATE` **(optional)** birth date (string)
-  - `SSN` **(optional)** social security number (string)
-  - `LON` **(optional)** longitude of the address
-  - `LAT` **(optional)** latitude of the address
+  - `acct_id` Account ID (int)
+  - `dsply_nm` Customer ID (string)
+  - `type` Account type (str)
+  - `acct_stat` Account status (str)
+  - `acct_rptng_crncy` Default currency (str)
+  - `prior_sar_count` Whether this account is involved in SAR transactions (boolean)
+  - `branch` Bank branch ID (int)
+  - `open_dt` Date when this account is opened
+  - `close_dt` Date when this account is closed
+  - `initial_deposit` Initial balance (float)
+  - `tx_behavior_id` Transaction behavior model code (int)
+  ([Normal Transaction Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model))
+  ([Suspicious Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model))
+  - `bank_id` Bank ID which this account belongs to 
+  - `first_name` **(optional)** first name of the customer (string)
+  - `last_name` **(optional)** last name of the customer (string)
+  - `street_addr` **(optional)** detailed address including street name (string)
+  - `city` **(optional)** city name (string)
+  - `state` **(optional)** state name (string)
+  - `country` **(optional)** Alpha-2 country code (string)
+  - `zip` **(optional)** zip code (string)
+  - `gender` **(optional)** gender (string)
+  - `birth_date` **(optional)** birth date (string)
+  - `ssn` **(optional)** social security number (string)
+  - `lon` **(optional)** longitude of the address (float)
+  - `lat` **(optional)** latitude of the address (float)
 
 
 ### Example
 ![accounts.csv](images/schema/output/acct.png)
 
 
-## Transactions (tx.csv) and Cash transactions (cash_tx.csv)
+## Transactions (transactions.csv)
 
 ### CSV Schema (Column Names)
-  - `TX_ID` Transaction ID (int)
-  - `SENDER_ACCOUNT_ID` Sender ID (int)
-  - `RECEIVER_ACCOUNT_ID` Receiver ID (int)
-  - `TXN_SOURCE_TYPE_CODE` Transaction type (string)
-  - `TX_TYPE` Number of aggregated transactions (should be 1)
-  - `TX_AMOUNT` Transaction amount (float)
-  - `TIMESTAMP` Simulation step when the transaction is done (int)
-  - `IS_FRAUD` Whether this transaction is fraud (boolean)
-  - `ALERT_ID` Alert ID which this transaction is involved in (int, -1 if this transaction is not alerted)
+  - `tran_id` Transaction ID (int)
+  - `orig_acct` Originator account ID (int)
+  - `bene_acct` Beneficiary account ID (int)
+  - `tx_type` Transaction type (string)
+  - `base_amt` Transaction amount (float)
+  - `tran_timestamp` Simulation step when the transaction is done (int)
+  - `is_fraud` Whether this transaction is SAR (boolean)
+  - `alert_id` Alert ID which this transaction is involved in (int, -1 if this transaction is not involved in any alerts)
 
 ### Example
 ![transactions.csv](images/schema/output/tx.png)
 
 
-## Alert (alerts.csv)
-  - `ALERT_ID` Alert ID (int)
-  - `ALERT_TYPE` Alert type (string)
-  - `IS_FRAUD` Whether this alert is fraud (boolean)
-  - `TX_ID` Transaction ID (int)
-  - `SENDER_ACCOUNT_ID` Sender account ID (int)
-  - `RECEIVER_ACCOUNT_ID` Receiver account ID (int)
-  - `TX_TYPE` Transaction type (string)
-  - `TX_AMOUNT` Transaction amount (float)
-  - `TIMESTAMP` Date when the transaction is done (int)
+## Alert members (alert_accounts.csv)
+  - `alert_id` Alert ID (int)
+  - `alert_type` Alert type (string)
+  - `acct_id` Account ID (int)
+  - `is_subject` SAR flag (boolean)
+  - `model_id` AML typology model ID (int)
+  - `start` Simulation step when the account is activated (int)
+  - `end` Simulation step when the account is deactivated (int)
+  - `schedule_id` Schedule ID of the AML typology (int)
+  - `bank_id` Bank ID which this account belongs to (int)
 
 ### Example
 ![alert_accounts.csv](images/schema/output/alert_acct.png)
+
+## Alert transactions (alert_transactions.csv)
+  - `alert_id` Alert ID (int)
+  - `alert_type` Alert type (string)
+  - `is_fraud` Whether this alert is SAR (boolean)
+  - `tran_id` Transaction ID (int)
+  - `orig_acct` Originator account ID (int)
+  - `bene_acct` Beneficiary account ID (int)
+  - `tx_type` Transaction type (string)
+  - `base_amt` Transaction amount (float)
+  - `tran_timestamp` Date when the transaction is done (int)
+
 ![alert_transactions.csv](images/schema/output/alert_tx.png)
 
