@@ -4,7 +4,7 @@ Here is a quick introduction on how you can run a series of processes in AMLSim.
 Here is a minimum example to generate transaction CSV files from sample parameter files.
 ```bash
 cd /path/to/AMLSim  # Go to the AMLSim working directory
-python3 scripts/transaction_relationship_generator.py conf.json  # Transaction network generator
+python3 scripts/transaction_graph_generator.py conf.json  # Transaction network generator
 sh scripts/run_AMLSim.sh conf.json    # Transaction simulator
 python3 scripts/convert_logs.py conf.json  # Transaction log converter
 ```
