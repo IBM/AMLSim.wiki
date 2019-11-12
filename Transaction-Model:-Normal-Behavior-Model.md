@@ -19,15 +19,15 @@ except the Java file (`src/amlsim/model/AbstractTransactionModel.java`) of base 
 Implementation: `SingleTransactionModel.java`
 
 - An account sends a transaction to another account in his/her neighborhood that is currently selected in a random way. 
-  - Example: Purchase of living goods, regular rent payments, other expensive expenses such as cars
+  - Example: Purchase of living goods, regular rent payments, other expensive merchandises such as cars
   - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B"). 
 - The account initially has a certain amount of money in its account called "INIT_BALANCE" (e.g.$1000) - which is determined by the initial stage of the simulator. 
 Initial amounts are determined in a random way between specified amounts in the parameter file located at a file named "prop.ini" under the top directory of AMLSim. 
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/single.png" width="320px" alt="single">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/1_single.png" width="320px" alt="single">
 
 
-**TODO: We will update this model to answer the following questions.**
+**TODO: We will update this model to answer the following questions as the future work.**
 - In the case of individual persons, people buy living goods every day with a debit card or credit card, 
 send a living cost to their family with WIRE transaction on a monthly basis. There should be recurring behaviors. 
 - In the case of business accounts, the amount should be larger than individual accounts. In the case of car dealers, they buy used cars and re-sell them.
@@ -40,11 +40,11 @@ In that case, their transaction amount is larger and might be fluctuated based o
 Implementation: `FanOutTransactionModel.java`
 
 - A trusted account sends transactions to other accounts in his/her neighborhoods. The order of the beneficiary accounts is currently determined in a random way.
-  - Example: Company --> Employees (salary)
+  - Example: A company distributes money to employees as the salary
   - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B").
-  - The amount of each transaction is same (current balance of the originator divided by the number of neighbors).
+  - The amount of transactions are almost same (current balance of the originator divided by the number of neighbors).
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/fan_out.png" width="320px" alt="fan_out">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/2_fan_out.png" width="320px" alt="fan_out">
 
 
 ## 3. Fan-in
@@ -52,10 +52,10 @@ Implementation: `FanOutTransactionModel.java`
 Implementation: `FanInTransactionModel.java`
 
 - A trusted account receives money from other accounts. The order of the originator accounts is currently determined in a random way.
-  - Example 1: Citizen --> Government (taxes or public utility charges)
-  - Example 2: Supporter --> Organization (donations)
+  - Example 1: Citizens pay taxes or public utility charges to the government
+  - Example 2: Supporters donate some money to a public organization
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/fan_in.png" width="320px" alt="fan_in">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/3_fan_in.png" width="320px" alt="fan_in">
 
 
 ## 4. Mutual
@@ -66,7 +66,7 @@ Implementation: `MutualTransactionModel.java`
   - Transaction dates may have a significant difference (e.g. one month).
   - Example: Loan or debt.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/mutual.png" width="320px" alt="mutual">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/4_mutual.png" width="320px" alt="mutual">
 
 
 ## 5. Forward
@@ -75,7 +75,7 @@ Implementation: `ForwardTransactionModel.java`
 
 - When a (trusted) account receives money, it sends the same amount of money to another account immediately.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/forward.png" width="320px" alt="forward">
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/5_forward.png" width="320px" alt="forward">
 
 
 
@@ -83,10 +83,9 @@ Implementation: `ForwardTransactionModel.java`
 
 Implementation: `PeriodicalTransactionModel.java`
 
-- Send (almost) the same amount of money to the same account periodically (e.g. one month).
+- An account sends (almost) same amount of money to the same account periodically (e.g. one month).
   - Ex. Allowance or salary
-  - The originator and beneficiary should have close relationships.
+  - The originator and beneficiary should have close relationships such as family or co-workers.
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/periodical.png" width="320px" alt="periodical">
-
+<img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/6_periodical.png" width="320px" alt="periodical">
 

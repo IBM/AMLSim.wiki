@@ -1,4 +1,5 @@
-Transaction simulator is a Java application to simulate banking transactions based on the generated transaction network and account information, and output transaction log data.
+Transaction simulator is a Java application to simulate banking transactions
+from a generated transaction network structure, account attributes and AML typologies.
 
 
 # Requirements
