@@ -34,7 +34,7 @@ and then the specification for generated data set as output is as follows.
   - 3: Mutual
   - 4: Forward
   - 5: Periodical
-- `bank_id` Bank ID which these accounts belong to (optional, 0 if absent)
+- `bank_id` Bank ID which these accounts belong to (optional, default is 0)
 
 ## Degree Distribution List (degree.csv)
 This CSV file has three columns with header names: `Count`, `In-degree` and `Out-degree`.
@@ -63,11 +63,12 @@ Two of five vertices has no outgoing edges and two of five vertices has no incom
 - `transaction_count` Minimum number of transactions
 - `amount_difference` Proportion of the maximum difference of overall transaction amounts
 - `period` Period of overall transactions (number of days)
-- `amount_rounded` Proportion of the number of transactions with rounded amounts
-- `orig_country` Whether the country of the originator account is suspicious
-- `bene_country` Whether the country of the beneficiary account is suspicious
-- `orig_business` Whether the business type of the originator account is suspicious
-- `bene_business` Whether the business type of the beneficiary accuont is suspicious
+- `amount_rounded` Proportion of the number of transactions with rounded amounts (optional)
+- `orig_country` Whether the country of the originator account is suspicious (optional)
+- `bene_country` Whether the country of the beneficiary account is suspicious (optional)
+- `orig_business` Whether the business type of the originator account is suspicious (optional)
+- `bene_business` Whether the business type of the beneficiary accuont is suspicious (optional)
+- `is_internal` Whether all involved accounts belong to the same bank (optional, default is False)
 - `is_sar` Whether the alert is fraud (True) or false alert (False)
 
 
@@ -136,7 +137,8 @@ Note: **(optional)** columns will be added if the input account list file has th
 
 
 ### Example
-![accounts.csv](images/schema/output/acct.png)
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/accounts.png" width="320px" alt="accounts.csv">
 
 
 ## Transactions (transactions.csv)
@@ -152,7 +154,8 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `alert_id` Alert ID which this transaction is involved in (int, -1 if this transaction is not involved in any alerts)
 
 ### Example
-![transactions.csv](images/schema/output/tx.png)
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/transactions.png" width="320px" alt="transactions.csv">
 
 
 ## Alert members (alert_accounts.csv)
@@ -167,7 +170,9 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `bank_id` Bank ID which this account belongs to (int)
 
 ### Example
-![alert_accounts.csv](images/schema/output/alert_acct.png)
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_accounts.png" width="320px" alt="alert_accounts.csv">
+
 
 ## Alert transactions (alert_transactions.csv)
   - `alert_id` Alert ID (int)
@@ -180,5 +185,8 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `base_amt` Transaction amount (float)
   - `tran_timestamp` Date when the transaction is done (int)
 
-![alert_transactions.csv](images/schema/output/alert_tx.png)
+### Example
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_transactions.png" width="320px" alt="alert_transactions.csv">
+
 

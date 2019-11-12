@@ -16,9 +16,9 @@ Each account sends money to the destination accounts determined by the transacti
 Some accounts involved in the alert transaction patterns send money to each other.
 
 # Architecture
-The simulator has two components: "Transaction Graph Generator" and "Transaction Simulator"
+The simulator has two components: "Transaction Graph Generator" and "Transaction Simulator".
 
-![data_flow](https://user-images.githubusercontent.com/7017528/51179181-27392500-1908-11e9-9638-84de63181851.png)
+<img src="https://github.com/IBM/AMLSim/wiki/images/overview/workflow.png" width="480px" alt="Workflow">
 
 
 ## Transaction Graph Generator
@@ -30,7 +30,7 @@ The transaction graph generator is a Python program which creates a transaction 
 It constructs a whole transaction graph with accounts (vertices) and transactions (edges)
 and then loads parameter files and adds properties to all accounts.
 
-![tx_network](https://user-images.githubusercontent.com/7017528/51179312-7717ec00-1908-11e9-938f-840ba200514c.png)
+<img src="https://github.com/IBM/AMLSim/wiki/images/overview/loading.png" width="480px" alt="Loadfile">
 
 
 ## Transaction Simulator
