@@ -65,5 +65,5 @@ Please download external jar files from the following sites (See also `jars/READ
   - `Alert.java` Alert (SAR) typology class
   - `AMLSim.java` AMLSim main class
   - `Branch.java` Branch of bank class
-  - `FraudAccount.java` SAR account class
-  - `TransactionRepository.java` Transaction repository
+  - `SARAccount.java` SAR account class
+  - `TransactionRepository.java` Transaction repository for logging

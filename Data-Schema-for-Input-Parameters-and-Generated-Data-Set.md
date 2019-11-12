@@ -68,8 +68,8 @@ Two of five vertices has no outgoing edges and two of five vertices has no incom
 - `bene_country` Whether the country of the beneficiary account is suspicious (optional)
 - `orig_business` Whether the business type of the originator account is suspicious (optional)
 - `bene_business` Whether the business type of the beneficiary accuont is suspicious (optional)
-- `is_internal` Whether all involved accounts belong to the same bank (optional, default is False)
-- `is_sar` Whether the alert is fraud (True) or false alert (False)
+- `is_internal` Whether all involved accounts belong to the same bank (optional: default is False)
+- `is_sar` Whether the alert is SAR (True) or false alert (False)
 
 
 ## Transaction Type List (transactionType.csv)
@@ -114,13 +114,13 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `acct_stat` Account status (str)
   - `acct_rptng_crncy` Default currency (str)
   - `prior_sar_count` Whether this account is involved in SAR transactions (boolean)
-  - `branch` Bank branch ID (int)
+  - `branch_id` Bank branch ID (int)
   - `open_dt` Date when this account is opened
   - `close_dt` Date when this account is closed
   - `initial_deposit` Initial balance (float)
-  - `tx_behavior_id` Transaction behavior model code (int)
-  ([Normal Transaction Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model))
-  ([Suspicious Model ID](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model))
+  - `tx_behavior_id` Transaction behavior model code (int):
+  See also [Normal transaction models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)
+  and [AML typology models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
   - `bank_id` Bank ID which this account belongs to 
   - `first_name` **(optional)** first name of the customer (string)
   - `last_name` **(optional)** last name of the customer (string)
@@ -138,7 +138,9 @@ Note: **(optional)** columns will be added if the input account list file has th
 
 ### Example
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/accounts.png" width="320px" alt="accounts.csv">
+The latter half of columns are omitted for brevity because these are optional.
+
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/accounts.png" width="640px" alt="accounts.csv">
 
 
 ## Transactions (transactions.csv)
@@ -150,19 +152,20 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `tx_type` Transaction type (string)
   - `base_amt` Transaction amount (float)
   - `tran_timestamp` Simulation step when the transaction is done (int)
-  - `is_fraud` Whether this transaction is SAR (boolean)
-  - `alert_id` Alert ID which this transaction is involved in (int, -1 if this transaction is not involved in any alerts)
+  - `is_sar` Whether this transaction is SAR (boolean)
+  - `alert_id` Alert ID which this transaction is involved in (int: If this transaction is not involved in any alerts, the value is -1)
 
 ### Example
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/transactions.png" width="320px" alt="transactions.csv">
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/transactions.png" width="640px" alt="transactions.csv">
 
 
 ## Alert members (alert_accounts.csv)
   - `alert_id` Alert ID (int)
   - `alert_type` Alert type (string)
   - `acct_id` Account ID (int)
-  - `is_subject` SAR flag (boolean)
+  - `acct_name` Account name (string)
+  - `is_sar` SAR flag (boolean)
   - `model_id` AML typology model ID (int)
   - `start` Simulation step when the account is activated (int)
   - `end` Simulation step when the account is deactivated (int)
@@ -171,13 +174,13 @@ Note: **(optional)** columns will be added if the input account list file has th
 
 ### Example
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_accounts.png" width="320px" alt="alert_accounts.csv">
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_accounts.png" width="640px" alt="alert_accounts.csv">
 
 
 ## Alert transactions (alert_transactions.csv)
   - `alert_id` Alert ID (int)
   - `alert_type` Alert type (string)
-  - `is_fraud` Whether this alert is SAR (boolean)
+  - `is_sar` Whether this alert is SAR (boolean)
   - `tran_id` Transaction ID (int)
   - `orig_acct` Originator account ID (int)
   - `bene_acct` Beneficiary account ID (int)
@@ -187,6 +190,6 @@ Note: **(optional)** columns will be added if the input account list file has th
 
 ### Example
 
-<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_transactions.png" width="320px" alt="alert_transactions.csv">
+<img src="https://github.com/IBM/AMLSim/wiki/images/schema/output/alert_transactions.png" width="640px" alt="alert_transactions.csv">
 
 
