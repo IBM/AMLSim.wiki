@@ -28,13 +28,14 @@ and then the specification for generated data set as output is as follows.
 - `business_type` business type
 - `suspicious` Suspicious account or not (currently unused)
 - `model` Account behavior model ID (See also `AbstractTransactionModel.java`)
-  - 0: Single transactions
+  - 0: Single
   - 1: Fan-out
   - 2: Fan-in
   - 3: Mutual
   - 4: Forward
   - 5: Periodical
-- `bank_id` Bank ID which these accounts belong to (optional, default is 0)
+- `bank_id` Bank ID (string type) which these accounts belong to
+(optional, default value is an empty string or can be defined at `conf.json`)
 
 ## Degree Distribution List (degree.csv)
 This CSV file has three columns with header names: `Count`, `In-degree` and `Out-degree`.
@@ -68,7 +69,7 @@ Two of five vertices has no outgoing edges and two of five vertices has no incom
 - `bene_country` Whether the country of the beneficiary account is suspicious (optional)
 - `orig_business` Whether the business type of the originator account is suspicious (optional)
 - `bene_business` Whether the business type of the beneficiary accuont is suspicious (optional)
-- `is_internal` Whether all involved accounts belong to the same bank (optional: default is False)
+- `bank_id` ID of the bank which involved accounts belong to (if absent, some edges can be bank-to-bank transactions)
 - `is_sar` Whether the alert is SAR (True) or false alert (False)
 
 
@@ -121,7 +122,7 @@ Note: **(optional)** columns will be added if the input account list file has th
   - `tx_behavior_id` Transaction behavior model code (int):
   See also [Normal transaction models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Normal-Behavior-Model)
   and [AML typology models](https://github.com/IBM/AMLSim/wiki/Transaction-Model:-Alert-Model)
-  - `bank_id` Bank ID which this account belongs to 
+  - `bank_id` Bank ID which this account belongs to (string) 
   - `first_name` **(optional)** first name of the customer (string)
   - `last_name` **(optional)** last name of the customer (string)
   - `street_addr` **(optional)** detailed address including street name (string)
@@ -170,7 +171,7 @@ The latter half of columns are omitted for brevity because these are optional.
   - `start` Simulation step when the account is activated (int)
   - `end` Simulation step when the account is deactivated (int)
   - `schedule_id` Schedule ID of the AML typology (int)
-  - `bank_id` Bank ID which this account belongs to (int)
+  - `bank_id` Bank ID which this account belongs to (string)
 
 ### Example
 

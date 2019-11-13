@@ -27,24 +27,25 @@ The first row must be the header (column names). Here is the column name list.
 - `bene_country` (currently unused): Whether the destinations (receivers) of transactions are in suspicious countries
 - `orig_business` (currently unused): Whether the origins of transactions are engaged in a suspicious business
 - `bene_business` (currently unused): Whether the destinations of transactions are engaged in a suspicious business
-- `is_internal` (optional, default value is False): Whether all account members belong to the same bank (True) or multiple banks (False)
+- `bank_id`: ID of the bank which involved accounts belong to (if absent, it allows bank-to-bank transactions)
 - `is_sar`: Whether this alert is an actual SAR or not (false alert)
 
 Here is an example of the alert parameter CSV file.
 ```
-count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,is_internal,is_sar
-20,fan_in,2,5,10,100,5,20,50,0.5,True,True,True,True,False,False
-20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,False,True
+count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,bank_id,is_sar
+20,fan_in,2,5,10,100,5,20,50,0.5,True,True,True,True,bank_a,False
+20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,,True
 ```
 The second row describes 20 false alerts (fan-in) with following features.
 - Five accounts are involved in each alert transaction set (four senders and one subject receiver).
 - The number of transactions (`transaction_count`) is five.
 - Each transaction amount (`individual_amount`) and the total transaction amount (`aggregated_amount`) are at least 10 and 100 respectively.
 - All transactions in each alert finish in 30 days (`period`) and the scheduling policy (`schedule_id`) is random (2)
+- All transactions in these typologies are conducted within the bank named "bank_a".
 - All alerts are **false alert** (`is_sar` = False) and each subject account is not flagged as the SAR account in the alert.
-- These typologies may contain bank-to-bank transactions (`is_internal` = False, connecting accounts with different bank IDs). 
 - Properties `amount_difference` and `amount_rounded` are not yet supported and have no effect. 
 
 The third row describes 20 SAR transactions forming triangles (cycles with three account vertices).
 - Each alert transaction set has three accounts.
+- Some transactions can be bank-to-bank transactions connecting accounts with different bank ID (`bank_id` is empty).
 - All alerts are **SARs** (`is_sar` = True) and all involved accounts are also flagged as SAR.
