@@ -47,5 +47,8 @@ The second row describes 20 false alerts (fan-in) with following features.
 
 The third row describes 20 SAR transactions forming triangles (cycles with three account vertices).
 - Each alert transaction set has three accounts.
-- Some transactions can be bank-to-bank transactions connecting accounts with different bank ID (`bank_id` is empty).
+- Some transaction edges may connect accounts with different bank ID (`bank_id` is empty).
 - All alerts are **SARs** (`is_sar` = True) and all involved accounts are also flagged as SAR.
+
+The total number of SAR accounts is equal to the sum of populations of all SAR alerts.
+In this example, the total number of SAR accounts is 60 (20 SAR alerts x 3 accounts per alert).
