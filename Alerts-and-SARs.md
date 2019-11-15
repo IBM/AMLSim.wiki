@@ -13,42 +13,42 @@ Accounts involved in no alert transactions or only false alert transactions are 
 Alerts (or SARs) are defined at an alert parameter file (alertPatterns.csv) like this:
 
 The first row must be the header (column names). Here is the column name list.
-- `count`: Number of alerts to be generated.
-- `type`: Typology of the transactions. Currently, it accepts `fan_in`, `fan_out` or `cycle`.
-- `schedule_id`: Transaction scheduling model ID. It accepts 0(ordered and fixed interval), 1(ordered and random interval), or 2(unordered and random interval).
-- `accounts`: Number of accounts involved.
-- `individual_amount`: The minimum amount of each transaction.
-- `aggregated_amount`: The minimum total amount of all transactions.
-- `transaction_count`: The minimum number of total transactions.
-- `amount_difference` (currently unused): The allowance of the margin of the error for all transaction amounts.
-- `period`: The maximum range of simulation steps.
-- `amount_rounded` (currently unused): The proportion of rounded transaction amounts.
-- `orig_country` (currently unused): Whether the origins (senders) of transactions are in suspicious countries
-- `bene_country` (currently unused): Whether the destinations (receivers) of transactions are in suspicious countries
-- `orig_business` (currently unused): Whether the origins of transactions are engaged in a suspicious business
-- `bene_business` (currently unused): Whether the destinations of transactions are engaged in a suspicious business
-- `bank_id`: ID of the bank which involved accounts belong to (if absent, it allows bank-to-bank transactions)
-- `is_sar`: Whether this alert is an actual SAR or not (false alert)
+- `count` Number of alert subgraphs to be generated (transaction sets)
+- `type` Transaction type name (`fan_in`, `fan_out`, `cycle`...) as the AML typology
+- `schedule_id` Transaction scheduling ID of the typology
+  - 0: All member accounts send money in order with the same interval (number of days)
+  - 1: All member accounts send money in order with random intervals
+  - 2: All member accounts send money randomly
+- `min_accounts`: Minimum number of involved accounts
+- `max_accounts`: Maximum number of involved accounts
+- `min_amount` Minimum initial transaction amount
+- `max_amount` Maximum initial transaction amount
+- `min_period` Minimum overall transaction period (number of days)
+- `max_period` Maximum overall transaction period (number of days)
+- `bank_id` Bank ID which member accounts belong to (optional: if empty, no limitation for the bank ID) 
+- `is_sar` Whether the alert is SAR (True) or false alert (False)
 
 Here is an example of the alert parameter CSV file.
 ```
-count,type,schedule_id,accounts,individual_amount,aggregated_amount,transaction_count,amount_difference,period,amount_rounded,orig_country,bene_country,orig_business,bene_business,bank_id,is_sar
-20,fan_in,2,5,10,100,5,20,50,0.5,True,True,True,True,bank_a,False
-20,cycle,2,3,10,100,5,20,50,0.5,True,True,True,True,,True
+count,type,schedule_id,min_accounts,max_accounts,min_amount,max_amount,min_period,max_period,bank_id,is_sar
+20,fan_in,0,4,6,2700,3000,10,30,,True
+20,cycle,0,5,10,50,200,30,90,bank_a,False
 ```
-The second row describes 20 false alerts (fan-in) with following features.
-- Five accounts are involved in each alert transaction set (four senders and one subject receiver).
-- The number of transactions (`transaction_count`) is five.
-- Each transaction amount (`individual_amount`) and the total transaction amount (`aggregated_amount`) are at least 10 and 100 respectively.
-- All transactions in each alert finish in 30 days (`period`) and the scheduling policy (`schedule_id`) is random (2)
-- All transactions in these typologies are conducted within the bank named "bank_a".
-- All alerts are **false alert** (`is_sar` = False) and each subject account is not flagged as the SAR account in the alert.
-- Properties `amount_difference` and `amount_rounded` are not yet supported and have no effect. 
+The second row describes 20 SAR (fan-in) with following features.
+- The number of involved accounts for each transaction set is four to six
+(one beneficiary account and three to five originator accounts).
+The number of involved accounts will be determined randomly for each transaction set.
+- Each transaction amount is determined randomly in the range of 2,700 to 3,000.
+- All transactions finish in the range of 10 to 30 days, and the scheduling policy (`schedule_id`) is ordered (0).
+- Some transactions can be bank-to-bank because the bank ID (`bank_id`) is empty.
+- All alerts are **SAR** (`is_sar` = True) and all involved accounts are not flagged as SAR.
 
-The third row describes 20 SAR transactions forming triangles (cycles with three account vertices).
-- Each alert transaction set has three accounts.
-- Some transaction edges may connect accounts with different bank ID (`bank_id` is empty).
-- All alerts are **SARs** (`is_sar` = True) and all involved accounts are also flagged as SAR.
+The third row describes 20 false-alert transactions forming cycles.
+- The number of involved accounts for each transaction set will be determined randomly in the range of five to ten.
+- Each transaction amount is determined randomly in the range of 50 to 200.
+- All transactions finish in the range of 30 to 90 days.
+- All transaction sets consist of internal-bank transactions among accounts whose bank ID is "bank_a".
+- All alerts are **false-alert** (`is_sar` = False) and all involved accounts are also flagged as SAR.
 
 The total number of SAR accounts is equal to the sum of populations of all SAR alerts.
-In this example, the total number of SAR accounts is 60 (20 SAR alerts x 3 accounts per alert).
+That means no SAR accounts are involved in two or more SAR transaction sets.
