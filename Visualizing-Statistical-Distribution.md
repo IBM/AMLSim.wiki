@@ -42,6 +42,6 @@ Users can verify the attribute of alerts by comparing the image of alert attribu
 
 |Alert Attribute Image <br> `alert_dist.png`|Alert Parameter CSV <br> `alertPatterns.csv`|
 | ---- | ---- |
-| <img src="https://github.com/IBM/AMLSim/wiki/images/visualize/alert_dist.png" width="240px" alt="alert_dist.png"> | <img src="https://github.com/IBM/AMLSim/wiki/images/visualize/alertPatterns.png" width="240px" alt="alertPatterns.csv"> |
+| <img src="https://github.com/IBM/AMLSim/wiki/images/visualize/alert_dist.png" width="240px" alt="alert_dist.png"> | <img src="https://github.com/IBM/AMLSim/wiki/images/visualize/alertPatterns.png" width="480px" alt="alertPatterns.csv"> |
 
 

@@ -89,10 +89,9 @@ python3 scripts/convert_logs.py conf.json
 
 ## Visualize a transaction subgraph of the specified alert
 ```bash
-python3 scripts/visualize/plot_transaction_graph.py [TransactionLog] [AlertID]
+python3 scripts/visualize/plot_distributions.py [ConfJSON]
 ```
-- TransactionLog: Log CSV file path from AMLSim (e.g. `outputs/sample/sample_log.csv`)
-- AlertID: An alert ID to be visualized as a transaction network
+- `ConfJSON`: Configuration JSON file
 
 
 ## Load transaction graph edge list and case account file list to JanusGraph
