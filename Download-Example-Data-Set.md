@@ -2,15 +2,58 @@ For ease of use, we provide a sample data set that you can use for your purposes
 
 ** Disclaimer: Please note that all the generated data do not reflect real data. In order to align simulated data with real data, you need to tune all the simulation parameters. It would be helpful if communities could contribute to such efforts. 
 
-Examples of data sets are located at [here](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAC8YT4fdn0AYKhyZ5b3Ax16a?dl=0)
+Examples of data sets can be downloaded from [the Dropbox folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAC8YT4fdn0AYKhyZ5b3Ax16a?dl=0)
 
 - [100vertices-10Kedges](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions
 - [1Kvertices-100Kedges](#1k-100k-1k-accounts-100k-transactions): 1K accounts, 100K transactions
 - [10Kvertices-1Medges](#10k-1m-10k-accounts-1m-transactions): 10K accounts, 1M transactions 
 - [100Kvertices-10Medges](#100k-10m-100k-accounts-10m-transactions): 100K accounts, 10M transactions
 - [1Mvertices-100Medges](#1m-100m-1m-accounts-100m-transactions) 1M accounts, 100M transactions
+For future work, we will generate 1 billion-edge transaction. Based on our performance evaluation with the above data set, we assume that it would take a couple of days to generate such a gigantic data set.
 
-For future work, we will generate 1 billion-edge transaction. Based on our performance evaluation with the above data set, we assume that it would take a couple of days to generate such a gigantic data set. 
+---
+
+In the [banks folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAD5gERyPCGM-DXYErAca-ITa/banks?dl=0), five internal/external data sets with feature CSV files are available.
+Each transaction network has 100K accounts and several types of the SAR transaction patterns.
+- `bank_a`: 100 cycles (3 - 6 SAR accounts for each cycles)
+- `bank_b`: 100 scatter-gather patterns (5 - 10 SAR accounts)
+- `bank_c`: 100 gather-scatter patterns (7 - 11 SAR accounts)
+- `bank_separated`: Transaction network with these above three banks and **internal-bank** SAR transactions
+  - `bank_a`: 20K accounts, 20 cycles
+  - `bank_b`: 30K accounts, 30 scatter-gather patterns
+  - `bank_c`: 50K accounts, 50 gather-scatter patterns
+- `bank_mixed`: Similar to the `bank_separated` network, but all SAR transactions are **bank-to-bank** 
+
+CSV files of the transaction graph feature lists are also available (`bank_*_features.csv.gz`).
+
+The first column (name: `account`) is account ID, and the other columns are transaction and graph feature values as follows.
+
+| Column Name  | Category          | Description                                                                                                                                                                                         |
+|:-------------|:------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| count        | transaction       | Total number of transactions                                                                                                                                                                        |
+| sum_amount   | transaction       | Total transaction amount                                                                                                                                                                            |
+| in_count     | transaction       | Total number of received transactions                                                                                                                                                               |
+| in_amount    | transaction       | Total received transaction amount                                                                                                                                                                   |
+| out_count    | transaction       | Total number of received transactions                                                                                                                                                               |
+| out_amount   | transaction       | Total received transaction amount                                                                                                                                                                   |
+| ego1_num     | 1-hop egonet      | Number of SAR accounts in the 1-hop ego network                                                                                                                                                     |
+| ego1_prop    | 1-hop egonet      | Proportion of SAR accounts in the 1-hop ego network                                                                                                                                                 |
+| ego2_num     | 2-hop egonet      | Number of SAR accounts in the 1-hop and 2-hop ego network                                                                                                                                           |
+| ego2_prop    | 2-hop egonet      | Proportion of SAR accounts in the 1-hop and 2-hop ego network                                                                                                                                       |
+| pr           | PageRank          | PageRank score (Each vertex sends its score to neighbors with damping factor=0.85 <br> and receive and accumulate scores, and then update its own score.)                                           |
+| lp           | Label Propagation | Propagate labels (scores) to neighbor through edges. <br> SAR accounts have a fixed score 1.0, and others have initially 0.0. <br> Update scores of non-SAR accounts from edge weight as threshold. |
+| u_sar        | undirected cycle  | The maximum proportion of SAR accounts in cycles                                                                                                                                                    |
+| u_length_min | undirected cycle  | The minimum length of involving cycles                                                                                                                                                              |
+| u_length_avg | undirected cycle  | The average length of involving cycles                                                                                                                                                              |
+| u_length_max | undirected cycle  | The maximum length of involving cycles                                                                                                                                                              |
+| u_amount_min | undirected cycle  | The minimum total amount of involving cycles                                                                                                                                                        |
+| u_amount_avg | undirected cycle  | The average total amount of involving cycles                                                                                                                                                        |
+| u_amount_max | undirected cycle  | The maximum total amount of involving cycles                                                                                                                                                        |
+| u_period_min | undirected cycle  | The minimum period (days) of involving cycles                                                                                                                                                       |
+| u_period_avg | undirected cycle  | The average period (days) of involving cycles                                                                                                                                                       |
+| u_period_max | undirected cycle  | The maximum period (days) of involving cycles                                                                                                                                                       |
+| u_date_order | undirected cycle  | 1.0 if at least one of involving cycles are in chorological order, 0.0 otherwise.                                                                                                                   |
+ 
 
 ---
 # Example Data Set  
