@@ -2,7 +2,7 @@ For ease of use, we provide a sample data set that you can use for your purposes
 
 ** Disclaimer: Please note that all the generated data do not reflect real data. In order to align simulated data with real data, you need to tune all the simulation parameters. It would be helpful if communities could contribute to such efforts. 
 
-Examples of data sets can be downloaded from [the Dropbox folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAC8YT4fdn0AYKhyZ5b3Ax16a?dl=0)
+Examples of data sets can be downloaded from [here](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAC8YT4fdn0AYKhyZ5b3Ax16a?dl=0)
 
 - [100vertices-10Kedges](#100-10k-100-accounts-10k-transactions): 100 accounts, 10K transactions
 - [1Kvertices-100Kedges](#1k-100k-1k-accounts-100k-transactions): 1K accounts, 100K transactions
