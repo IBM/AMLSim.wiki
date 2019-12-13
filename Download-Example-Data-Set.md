@@ -13,18 +13,22 @@ For future work, we will generate 1 billion-edge transaction. Based on our perfo
 
 ---
 
-In the [banks folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAD5gERyPCGM-DXYErAca-ITa/banks?dl=0), five internal/external data sets with feature CSV files are available.
-Each transaction network has 100K accounts and several types of the SAR transaction patterns.
-- `bank_a`: 100 cycles (3 - 6 SAR accounts for each cycles)
-- `bank_b`: 100 scatter-gather patterns (5 - 10 SAR accounts)
-- `bank_c`: 100 gather-scatter patterns (7 - 11 SAR accounts)
+From the [`banks` folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAD5gERyPCGM-DXYErAca-ITa/banks?dl=0), you can download the following internal/external data sets with gzipped feature CSV files.
+Currently two versions of data sets (sub-folders) are available:
+- `v1.1`: Baseline of the transaction data sets
+- `v1.2`: Tuned transaction data set so that graph analytics can detect SAR accounts more accurately
+
+Each data set has 100K accounts and several types of the SAR transaction patterns.
+- `bank_a` (`v1.1` only): 100 cycles (3 - 6 SAR accounts for each cycles)
+- `bank_b` (`v1.1` only): 100 scatter-gather patterns (5 - 10 SAR accounts)
+- `bank_c` (`v1.1` only): 100 gather-scatter patterns (7 - 11 SAR accounts)
 - `bank_separated`: Transaction network with these above three banks and **internal-bank** SAR transactions
   - `bank_a`: 20K accounts, 20 cycles
   - `bank_b`: 30K accounts, 30 scatter-gather patterns
   - `bank_c`: 50K accounts, 50 gather-scatter patterns
 - `bank_mixed`: Similar to the `bank_separated` network, but all SAR transactions are **bank-to-bank** 
 
-CSV files of the transaction graph feature lists are also available (`bank_*_features.csv.gz`).
+CSV files of the transaction graph feature lists are also available (`features/bank_*_features.csv.gz`).
 
 The first column (name: `account`) is account ID, and the other columns are transaction and graph feature values as follows.
 
