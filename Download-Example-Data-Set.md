@@ -15,9 +15,9 @@ For future work, we will generate 1 billion-edge transaction. Based on our perfo
 
 From the [`banks` folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAD5gERyPCGM-DXYErAca-ITa/banks?dl=0), you can download the following internal/external data sets with gzipped feature CSV files.
 Currently three versions of data sets (sub-folders) are available:
-- `v1.1`: Baseline of the transaction data sets
-- `v1.2`: Tuned transaction data set so that graph analytics can detect SAR accounts more accurately
-- [`v1.3`(the latest version)](https://www.dropbox.com/sh/l3grpumqfgbxqak/AACKr_ZactXHvXXBSdoUyBlwa/banks/v1.3?dl=0&subfolder_nav_tracking=1): Improved version of `v1.2` so that more graph features improve the model performance
+- [`v1.3`(added Dec. 16)](https://www.dropbox.com/sh/l3grpumqfgbxqak/AACKr_ZactXHvXXBSdoUyBlwa/banks/v1.3?dl=0&subfolder_nav_tracking=1): Improved version of `v1.2` so that more graph features improve the model performance
+- `v1.2`(added Dec. 13): Tuned transaction data set so that graph analytics can detect SAR accounts more accurately
+- `v1.1`(added Nov. 27): Baseline of the transaction data sets
 
 Each data set has 100K accounts and several types of the SAR transaction patterns.
 - `bank_a` (`v1.1` only): 100 cycles (3 - 6 SAR accounts for each cycles)
