@@ -30,6 +30,7 @@ Each data set has 100K accounts and several types of the SAR transaction pattern
 - `bank_mixed`: Similar to the `bank_separated` network, but all SAR transactions are **bank-to-bank** 
 
 CSV files of the transaction graph feature lists are also available (`features/bank_*_features.csv.gz`).
+In the `v1.3` datasets, images of histograms for all transaction and graph feature values are also available (see `bank_mixed_dist` and `bank_separated_dist` directories under `v1.3/features`).
 
 The first column (name: `account`) is account ID, and the other columns are transaction and graph feature values as follows.
 
