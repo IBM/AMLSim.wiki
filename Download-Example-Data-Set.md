@@ -15,7 +15,8 @@ For future work, we will generate 1 billion-edge transaction. Based on our perfo
 
 From the [`banks` folder](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAD5gERyPCGM-DXYErAca-ITa/banks?dl=0), you can download the following internal/external data sets with gzipped feature CSV files.
 Currently three versions of data sets (sub-folders) are available:
-- [`v1.3`(added Dec. 16)](https://www.dropbox.com/sh/l3grpumqfgbxqak/AACKr_ZactXHvXXBSdoUyBlwa/banks/v1.3?dl=0&subfolder_nav_tracking=1): Improved version of `v1.2` so that more graph features improve the model performance
+- [`v2.1` (added Feb. 4)](https://www.dropbox.com/sh/l3grpumqfgbxqak/AAAj0fIjtJI6n9fdIBy2V7Lia/banks/v2.1?dl=0): Tuned transaction network and models for composite transaction pattern features
+- [`v1.3`(added Dec. 16)](https://www.dropbox.com/sh/l3grpumqfgbxqak/AACKr_ZactXHvXXBSdoUyBlwa/banks/v1.3?dl=0): Improved version of `v1.2` so that more graph features improve the model performance
 - `v1.2`(added Dec. 13): Tuned transaction data set so that graph analytics can detect SAR accounts more accurately
 - `v1.1`(added Nov. 27): Baseline of the transaction data sets
 
@@ -34,7 +35,7 @@ In the `v1.3` datasets, images of histograms for all transaction and graph featu
 
 The first column (name: `account`) is account ID, and the other columns are transaction and graph feature values as follows.
 
-| Column Name  | Category          | Description                                                                                                                                                                                         |
+| Feature Name | Category          | Description                                                                                                                                                                                         |
 |:-------------|:------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | count        | transaction       | Total number of transactions                                                                                                                                                                        |
 | sum_amount   | transaction       | Total transaction amount                                                                                                                                                                            |
@@ -59,7 +60,35 @@ The first column (name: `account`) is account ID, and the other columns are tran
 | u_period_avg | undirected cycle  | The average period (days) of involving cycles                                                                                                                                                       |
 | u_period_max | undirected cycle  | The maximum period (days) of involving cycles                                                                                                                                                       |
 | u_date_order | undirected cycle  | 1.0 if at least one of involving cycles are in chorological order, 0.0 otherwise.                                                                                                                   |
- 
+
+In the `v2.1` datasets, the following additional features of composite patterns are also available.
+**Note: The feature set is defined for scatter-gather and gather-scatter patterns, and the prefix "sg_" or "gs_" is added for the following feature names respectively.**
+
+| Feature Name | Description |
+|:--------|:--------|
+|num_accts|Number of total involving accounts in the composite pattern|
+|num_txs|Number of total transactions in the composite pattern|
+|min_amount|Minimum transaction amount|
+|max_amount|Maximum transaction amount|
+|avg_amount|Average transaction amount|
+|sum_amount|Total transaction amount|
+|all_period|Overall transaction period|
+|diameter|Diameter of the pattern subgraph (number of transaction hops from the first accounts to the last accounts)|
+|all_amount_diff|Difference of the amount of transactions from the first accounts and transactions to the last accounts|
+|all_amount_ratio|Ratio of the total transaction amount of the first accounts sent divided by that of the last accounts received|
+|all_date_diff|Difference of the transaction date between the first account sent and the last account received|
+|amount_ordered|If transactions amounts are decayed for all intermediate accounts, the value is 1. Otherwise, it is 0.|
+|date_ordered|If transactions of all intermediate accounts are chronologically ordered, the value is 1. Otherwise, it is 0.|
+|in_count|Number of incoming transactions the account received|
+|out_count|Number of outgoing transactions the account sent|
+|in_amount|Total amount of incoming transactions|
+|out_amount|Total amount of outgoing transactions|
+|acct_amount_diff|Difference of the total amount of incoming and outgoing transactions (in_amount - out_amount)|
+|acct_amount_ratio|Ratio of the total amount of incoming and outgoing transactions (in_amount / out_amount)|
+|acct_period|Overall period of transactions|
+|acct_date_diff|Difference of the date between incoming and outgoing transactions|
+|depth|Relative distance of this account from the first originator account (first originator: 0.0, last beneficiary: 1.0)|
+
 
 ---
 # Example Data Set  
