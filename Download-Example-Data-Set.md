@@ -65,9 +65,9 @@ The first column (name: `account`) is account ID, and the other columns are tran
 In the `v2.1` data set, bank-to-bank transaction network (`bank_mixed`) 
 and internal-bank transaction networks (`bank_a`, `bank_b` and `bank_c`) extracted from the `bank_mixed` are available.
 - `bank_mixed`: 20K accounts (753 SAR accounts), 885,744 transactions (807 SAR transactions) with the following SAR typologies
-  - 40 cycles: 3 - 6 SAR accounts (members), 10 - 30 days (simulation steps), 2,700 - 3,000 transaction amount
-  - 60 scatter-gather: 5 - 10 SAR accounts (3 - 8 intermediate accounts), 10 - 30 days, 2,700 - 3,000 transaction amount
-  - 100 gather-scatter: 7 - 11 SAR accounts (3 - 5 originators and beneficiaries), 10 - 30 days, 2,700 - 3,000 transaction amount
+  - 20 cycles: 3 - 6 SAR accounts (members), 10 - 30 days (simulation steps), 2,700 - 3,000 transaction amount
+  - 30 scatter-gather: 5 - 10 SAR accounts (3 - 8 intermediate accounts), 10 - 30 days, 2,700 - 3,000 transaction amount
+  - 50 gather-scatter: 7 - 11 SAR accounts (3 - 5 originators and beneficiaries), 10 - 30 days, 2,700 - 3,000 transaction amount
 - The number of accounts and transactions of internal-bank transaction networks are following.
 - `bank_a`: 4K accounts, 34,976 transactions
 - `bank_b`: 6K accounts, 80,502 transactions
