@@ -20,8 +20,8 @@ Currently three versions of data sets (sub-folders) are available:
 - `v1.2`(added Dec. 13): Tuned transaction data set so that graph analytics can detect SAR accounts more accurately
 - `v1.1`(added Nov. 27): Baseline of the transaction data sets
 
-Each data set has 100K accounts and several types of the SAR transaction patterns.
-- `bank_a` (`v1.1` only): 100 cycles (3 - 6 SAR accounts for each cycles)
+In `v1.1`, `v1.2` and `v1.3`, each data set has 100K accounts and several types of the SAR transaction patterns.
+- `bank_a` (`v1.1` only): 100 cycles (3 - 6 SAR accounts for each cycle)
 - `bank_b` (`v1.1` only): 100 scatter-gather patterns (5 - 10 SAR accounts)
 - `bank_c` (`v1.1` only): 100 gather-scatter patterns (7 - 11 SAR accounts)
 - `bank_separated`: Transaction network with these above three banks and **internal-bank** SAR transactions
@@ -59,10 +59,23 @@ The first column (name: `account`) is account ID, and the other columns are tran
 | u_period_min | undirected cycle  | The minimum period (days) of involving cycles                                                                                                                                                       |
 | u_period_avg | undirected cycle  | The average period (days) of involving cycles                                                                                                                                                       |
 | u_period_max | undirected cycle  | The maximum period (days) of involving cycles                                                                                                                                                       |
-| u_date_order | undirected cycle  | 1.0 if at least one of involving cycles are in chorological order, 0.0 otherwise.                                                                                                                   |
+| u_date_order | undirected cycle  | 1.0 if at least one of involving cycles are in chronological order, 0.0 otherwise.                                                                                                                   |
 
-In the `v2.1` datasets, the following additional features of composite patterns are also available.
-**Note: The feature set is defined for scatter-gather and gather-scatter patterns, and the prefix "sg_" or "gs_" is added for the following feature names respectively.**
+
+In the `v2.1` data set, bank-to-bank transaction network (`bank_mixed`) 
+and internal-bank transaction networks (`bank_a`, `bank_b` and `bank_c`) extracted from the `bank_mixed` are available.
+- `bank_mixed`: 20K accounts (753 SAR accounts), 885,744 transactions (807 SAR transactions) with the following SAR typologies
+  - 40 cycles: 3 - 6 SAR accounts (members), 10 - 30 days (simulation steps), 2,700 - 3,000 transaction amount
+  - 60 scatter-gather: 5 - 10 SAR accounts (3 - 8 intermediate accounts), 10 - 30 days, 2,700 - 3,000 transaction amount
+  - 100 gather-scatter: 7 - 11 SAR accounts (3 - 5 originators and beneficiaries), 10 - 30 days, 2,700 - 3,000 transaction amount
+- The number of accounts and transactions of internal-bank transaction networks are following.
+- `bank_a`: 4K accounts, 34,976 transactions
+- `bank_b`: 6K accounts, 80,502 transactions
+- `bank_c`: 10K accounts, 222,260 transactions
+
+The following additional features of composite patterns are also available in the `v2.1` data set.
+
+**Note: In the feature sets of scatter-gather and gather-scatter patterns, the prefix "sg_" or "gs_" is added for the following feature names respectively.**
 
 | Feature Name | Description |
 |:--------|:--------|
