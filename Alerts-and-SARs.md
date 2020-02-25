@@ -29,7 +29,7 @@ The first row must be the header (column names). Here is the column name list.
 - `is_sar` Whether the alert is SAR (True) or false alert (False)
 
 Here is an example of the alert parameter CSV file.
-```
+```csv
 count,type,schedule_id,min_accounts,max_accounts,min_amount,max_amount,min_period,max_period,bank_id,is_sar
 20,fan_in,0,4,6,2700,3000,10,30,,True
 20,cycle,0,5,10,50,200,30,90,bank_a,False
@@ -38,17 +38,17 @@ The second row describes 20 SAR (fan-in) with following features.
 - The number of involved accounts for each transaction set is four to six
 (one beneficiary account and three to five originator accounts).
 The number of involved accounts will be determined randomly for each transaction set.
-- Each transaction amount is determined randomly in the range of 2,700 to 3,000.
+- Each transaction amount is randomly determined in the range of 2,700 to 3,000.
 - All transactions finish in the range of 10 to 30 days, and the scheduling policy (`schedule_id`) is ordered (0).
 - Some transactions can be bank-to-bank because the bank ID (`bank_id`) is empty.
-- All alerts are **SAR** (`is_sar` = True) and all involved accounts are not flagged as SAR.
+- All alerts are **SAR** (`is_sar` = True) and all involved accounts are also flagged as SAR.
 
 The third row describes 20 false-alert transactions forming cycles.
 - The number of involved accounts for each transaction set will be determined randomly in the range of five to ten.
-- Each transaction amount is determined randomly in the range of 50 to 200.
+- Each transaction amount is randomly determined in the range of 50 to 200.
 - All transactions finish in the range of 30 to 90 days.
 - All transaction sets consist of internal-bank transactions among accounts whose bank ID is "bank_a".
-- All alerts are **false-alert** (`is_sar` = False) and all involved accounts are also flagged as SAR.
+- All alerts are **false-alert** (`is_sar` = False) and all involved accounts are flagged as non-SAR.
 
 The total number of SAR accounts is equal to the sum of populations of all SAR alerts.
 That means no SAR accounts are involved in two or more SAR transaction sets.
