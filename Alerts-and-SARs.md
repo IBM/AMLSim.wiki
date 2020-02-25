@@ -13,20 +13,20 @@ Accounts involved in no alert transactions or only false alert transactions are 
 Alerts (or SARs) are defined at an alert parameter file (alertPatterns.csv) like this:
 
 The first row must be the header (column names). Here is the column name list.
-- `count` Number of alert subgraphs to be generated (transaction sets)
-- `type` Transaction type name (`fan_in`, `fan_out`, `cycle`...) as the AML typology
-- `schedule_id` Transaction scheduling ID of the typology
+- `count`: Number of alert subgraphs to be generated (transaction sets)
+- `type`: Transaction type name (`fan_in`, `fan_out`, `cycle`...) as the AML typology
+- `schedule_id`: Transaction scheduling ID of the typology
   - 0: All member accounts send money in order with the same interval (number of days)
   - 1: All member accounts send money in order with random intervals
   - 2: All member accounts send money randomly
 - `min_accounts`: Minimum number of involved accounts
 - `max_accounts`: Maximum number of involved accounts
-- `min_amount` Minimum initial transaction amount
-- `max_amount` Maximum initial transaction amount
-- `min_period` Minimum overall transaction period (number of days)
-- `max_period` Maximum overall transaction period (number of days)
-- `bank_id` Bank ID which member accounts belong to (optional: if empty, no limitation for the bank ID) 
-- `is_sar` Whether the alert is SAR (True) or false alert (False)
+- `min_amount`: Minimum initial transaction amount
+- `max_amount`: Maximum initial transaction amount
+- `min_period`: Minimum overall transaction period (number of days)
+- `max_period`: Maximum overall transaction period (number of days)
+- `bank_id`: Bank ID which member accounts belong to (optional: if empty, no limitation for the bank ID) 
+- `is_sar`: Whether the alert is SAR (True) or false alert (False)
 
 Here is an example of the alert parameter CSV file.
 ```csv
@@ -51,4 +51,17 @@ The third row describes 20 false-alert transactions forming cycles.
 - All alerts are **false-alert** (`is_sar` = False) and all involved accounts are flagged as non-SAR.
 
 The total number of SAR accounts is equal to the sum of populations of all SAR alerts.
-That means no SAR accounts are involved in two or more SAR transaction sets.
+That means each SAR accounts is never involved in two or more SAR transaction sets.
+
+
+# How to find out SAR accounts and transactions from output CSV files
+
+## Accounts
+The sixth column `prior_sar_count` of the [account list CSV](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#accounts-accountscsv)
+indicates whether the account is SAR (`true`) or non-SAR (`false`).
+
+## Transactions
+The seventh column `is_sar` of the [transaction list CSV](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#transactions-transactionscsv)
+or the third column `is_sar` of the [alert transaction list CSV](https://github.com/IBM/AMLSim/wiki/Data-Schema-for-Input-Parameters-and-Generated-Data-Set#alert-transactions-alert_transactionscsv)
+indicates whether the transaction is SAR (`True`) or non-sar (`False`).
+
