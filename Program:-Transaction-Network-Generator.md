@@ -19,7 +19,7 @@ Here is an example of the "input" section in the configuration file `conf.json`.
 {
 //...
   "input": {
-    "directory": "paramFiles/1K",  // Parameter directory
+    "directory": "paramFiles/1K",  // Relative path to the directory where parameter files are stored
     "schema": "schema.json",  // Configuration file of output CSV schema
     "accounts": "accounts.csv",  // Account list parameter file
     "alert_patterns": "alertPatterns.csv",  // Alert list parameter file
@@ -53,7 +53,7 @@ It outputs all result files such as account list CSV to temporal directory. The 
 {
 //...
   "temporal": {
-    "directory": "tmp",
+    "directory": "tmp",  // Top directory of temporal data. All temporal files are stored under a directory with the same name as the simulation name.
     "transactions": "transactions.csv",
     "accounts": "accounts.csv",
     "alert_members": "alert_members.csv"

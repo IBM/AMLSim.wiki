@@ -18,11 +18,11 @@ except the Java file (`src/amlsim/model/AbstractTransactionModel.java`) of base 
 
 Implementation: `SingleTransactionModel.java`
 
-- An account sends a transaction to another account in his/her neighborhood that is currently selected in a random way. 
+- An account makes a transaction to one of neighboring accounts randomly only once.
   - Example: Purchase of living goods, regular rent payments, other expensive merchandises such as cars
-  - The originator or beneficiary can be an individual (typed "I") or a business account (typed "B"). 
+  - The originator or beneficiary can be either individual (typed "I") or business (typed "B") account. 
 - The account initially has a certain amount of money in its account called "INIT_BALANCE" (e.g.$1000) - which is determined by the initial stage of the simulator. 
-Initial amounts are determined in a random way between specified amounts in the parameter file located at a file named "prop.ini" under the top directory of AMLSim. 
+Initial amounts are determined randomly between specified amounts in the parameter file located at a file named "prop.ini" under the top directory of AMLSim. 
 
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/normal/1_single.png" width="320px" alt="single">
 
