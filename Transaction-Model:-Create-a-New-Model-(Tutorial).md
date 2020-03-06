@@ -7,23 +7,28 @@ First, you need to add a function to `transaction_graph_generator.py` to registe
 Add process codes to `add_alert_pattern` function.
 For example, the `fan_in` pattern is defined as follows:
 ```python
-if pattern_type == "fan_in":  # fan_in pattern (multiple accounts --> single (subject) account)
-      src_list = [n for n in members if n != subject]
-      dst = subject
+if typology_name == "fan_in":  # fan_in pattern (multiple accounts --> single (main) account)
+            main_acct, main_bank_id = add_main_acct()
+            num_neighbors = num_accounts - 1
 
-      if transaction_freq is None:
-        transaction_freq = num_members - 1
+            if is_external:
+                sub_bank_candidates = [b for b, nbs in self.bank_to_accts.items()
+                                       if b != main_bank_id and len(nbs) >= num_neighbors]
+                if not sub_bank_candidates:
+                    logger.warning("No banks with appropriate number of neighboring accounts found.")
+                    return
+                sub_bank_id = random.choice(sub_bank_candidates)
+            else:
+                sub_bank_id = main_bank_id
+            sub_accts = random.sample(self.bank_to_accts[sub_bank_id], num_neighbors)
+            for n in sub_accts:
+                self.remove_typology_candidate(n)
+                add_node(n, sub_bank_id)
 
-      for src in itertools.cycle(src_list):  # Generate transactions for the specified number
-        amount = random.uniform(min_amount, max_amount)
-        date = random.randrange(start_day, end_day)
-        sub_g.add_edge(src, dst, amount=amount, date=date)
-        self.g.add_edge(src, dst, amount=amount, date=date)
-
-        transaction_count += 1
-        total_amount += amount
-        if transaction_count >= transaction_freq and total_amount >= aggregated_amount:
-          break
+            for orig in sub_accts:
+                amount = init_amount
+                date = random.randrange(start_date, end_date)
+                add_edge(orig, main_acct, amount, date)
 ```
 
 # 2. Create a new Java class

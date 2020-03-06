@@ -56,7 +56,7 @@ All subclasses must have these following methods:
  Implementation: `BipartiteTypology.java`
  
  Some originator accounts distribute money to other multiple accounts.
- The common originators (*m* and *n*) and beneficiaries (*a*, *b*, and *c*) may have unobvious relationships.
+ The common originators (*m* and *n*) and beneficiaries (*a*, *b*, and *c*) may have unobvious relationships
  
 <img src="https://github.com/IBM/AMLSim/wiki/images/model/aml/4_bipartite.png" width="320px" alt="Bipartite">
 
