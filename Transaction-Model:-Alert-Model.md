@@ -16,7 +16,7 @@ The Java implementation of all AML typologies (suspicious transaction models) is
 All subclasses must have these following methods:
 - `getType`: Return transaction type description
 - `setSchedule`: Set transaction schedules from the scheduling model ID
-- `sendTransactions`: Create and send transactions within members of the alert.
+- `makeTransactions`: Exchange money among members of the alert.
 
 
 ## Parameters
