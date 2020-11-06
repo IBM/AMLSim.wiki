@@ -1,8 +1,8 @@
 
 # Background
-Transaction monitoring systems (TMS) such as Prime, Mantas, and Actimize issue "alerts" by the TMS rules.
-However, only 5% of alerts are actually "SARs" (Suspicious Activity Reports), and the rest of alerts are not actual SARs and called "false alert."
-AMLSim generates alerts imitating such TMS rules with SAR labels for supervised learning,
+Transaction monitoring systems (TMS) such as Prime (The Prime Compliance Suite from FIS Risk and Compliance Solutions), Oracle Mantas, and Nice/Actimize issue "alerts" by the TMS rules. However, it is often said that small fractions of alerts are actually "SARs" (Suspicious Activity Reports), and the rest of the alerts are not actual SARs and called "false alert.
+
+AMLSim firstly attempt to reflect real situations by generating alerts imitating such TMS rules with SAR labels for supervised learning,
 and users can use the generated data to evaluate their machine learning models to detect SAR alerts with higher accuracy.
 
 
